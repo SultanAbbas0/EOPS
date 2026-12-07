@@ -1,0 +1,19 @@
+# Store every text file with LF line endings, so Windows and Mac users get no false diffs.
+* text=auto eol=lf
+
+*.java text eol=lf
+*.md text eol=lf
+*.xml text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+
+# Windows scripts keep CRLF.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.pdf binary
+*.docx binary
+*.pptx binary

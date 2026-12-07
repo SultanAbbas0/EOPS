@@ -1,0 +1,32 @@
+// The shared development environment: Java 21 + Maven 3.9 + VS Code Java extensions.
+// GitHub Codespaces builds it in the browser; VS Code "Dev Containers" builds it locally.
+{
+  "name": "EOPS (Java 21, Maven 3.9)",
+  "image": "mcr.microsoft.com/devcontainers/java:1-21-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "none",
+      "installMaven": "true",
+      "mavenVersion": "3.9.9"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "editorconfig.editorconfig",
+        "gruntfuggly.todo-tree",
+        "github.vscode-pull-request-github"
+      ],
+      "settings": {
+        "java.configuration.updateBuildConfiguration": "automatic",
+        "java.format.settings.url": "https://raw.githubusercontent.com/google/styleguide/gh-pages/eclipse-java-google-style.xml",
+        "java.format.settings.profile": "GoogleStyle",
+        "editor.formatOnSave": true,
+        "editor.rulers": [100]
+      }
+    }
+  },
+  // Downloads the dependencies and compiles once, so the first run is fast.
+  "postCreateCommand": "mvn -B -q -ntp compile"
+}

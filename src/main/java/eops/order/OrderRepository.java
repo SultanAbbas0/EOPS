@@ -1,0 +1,49 @@
+package eops.order;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Stores all orders and finds them by id.
+ *
+ * <p>Uses a {@code Map} from order id to order.
+ *
+ * <p>Owner: Khalid.
+ */
+public class OrderRepository {
+  private final Map<String, Order> orders = new HashMap<>();
+
+  /**
+   * Stores a new order.
+   *
+   * @param order the order to store
+   * @throws IllegalArgumentException if order is null or an order with the same id exists
+   */
+  public void addOrder(Order order) {
+    // TODO(Khalid): throw IllegalArgumentException if order is null or its id is already in
+    //  the map. Otherwise put it in the map.
+  }
+
+  /**
+   * Finds an order by its id.
+   *
+   * @param id the order id
+   * @return the order with that id
+   * @throws IllegalArgumentException if no order has that id
+   */
+  public Order getOrder(String id) {
+    // TODO(Khalid): return orders.get(id), but throw IllegalArgumentException if it is null.
+    throw new UnsupportedOperationException("TODO");
+  }
+
+  /**
+   * Returns every stored order.
+   *
+   * @return a read-only list of orders; empty if there are none
+   */
+  public List<Order> getAllOrders() {
+    // TODO(Khalid): return List.copyOf(orders.values()). Never return null.
+    throw new UnsupportedOperationException("TODO");
+  }
+}
