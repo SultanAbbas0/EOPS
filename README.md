@@ -192,7 +192,7 @@ a.compareTo(b) > 0                               // a > b
 
 ```java
 if (id == null || id.isBlank()) {
-  throw new IllegalArgumentException("id must not be blank");
+  throw new IllegalArgumentException("Product id must not be blank");
 }
 ```
 
@@ -273,9 +273,11 @@ private void requireCreated() {
   or the method or message is null or blank. An amount of 0.00 is fine.
 - Methods that return a list or set return `List.copyOf(...)` / `Set.copyOf(...)`, never `null`.
 - Error messages say what was wrong and include the id, for example
-  `"Duplicate product id: P1"` or `"Unknown order id: O9"`. When the value itself is null or
-  blank there is no id to show, so name the field instead: `"Product id must not be blank"`,
-  `"Category must not be null"`. `removeProduct` uses the same message as `getProduct`.
+  `"Duplicate product id: P1"` or `"Unknown order id: O9"`. When a constructor or an add
+  method gets a null or blank value, there is no id to show, so name the field instead:
+  `"Product id must not be blank"`, `"Product must not be null"`. A lookup shows the id as
+  it is, so `getProduct(null)` gives `"Unknown product id: null"`. `removeProduct` uses the
+  same message as `getProduct`.
 - Only `eops.app.Main` prints to the console. To print a product, order or item, `Main` uses
   the getters, for example `item.getProductId() + " x" + item.getQuantity() + " = " + item.getTotal()`.
 - Javadoc on every public class and method. Google Java Style.
@@ -304,7 +306,7 @@ class Category
 class ProductCatalog
   ProductCatalog()                                     // empty catalog
   void addProduct(Product product)
-  Product getProduct(String id)                        // throws if the id is unknown
+  Product getProduct(String id)                        // IllegalArgumentException if unknown
   List<Product> getAllProducts()
   void updatePrice(String id, BigDecimal newPrice)
   void removeProduct(String id)
@@ -344,7 +346,7 @@ class Order
 class OrderRepository
   OrderRepository()                                    // no orders yet
   void addOrder(Order order)
-  Order getOrder(String id)                            // throws if the id is unknown
+  Order getOrder(String id)                            // IllegalArgumentException if unknown
   List<Order> getAllOrders()
 
 // eops.discount (Yazan)
@@ -355,7 +357,7 @@ class PercentageDiscount implements DiscountStrategy
   PercentageDiscount(BigDecimal percent)               // 0 to 100
 
 class FixedAmountDiscount implements DiscountStrategy
-  FixedAmountDiscount(BigDecimal amount)               // never more than the subtotal
+  FixedAmountDiscount(BigDecimal amount)               // 0 or more; calculateDiscount caps it at the subtotal
 
 // eops.payment (Yazan)
 interface PaymentMethod
@@ -415,7 +417,7 @@ EOPS/
 | D1 | Java code that compiles and runs | `src/main/java` | Everyone |
 | D2 | UML class diagram of all 17 classes (the whole team's, Khalid draws it) | `docs/uml/` | Khalid |
 | D3 | Design report, 3–5 pages: write it in `docs/design-report.md`, hand in the PDF | `docs/design-report.pdf` | Everyone, put together by Elias |
-| D4 | Collection usage table | `docs/collections-table.md` | Sultan |
+| D4 | Collection usage table, plus 2 short answers | `docs/collections-table.md` | Sultan (Khalid fills his 2 rows) |
 | D5 | This README, with the AI use note | `README.md` | Elias |
 | D6 | Demo console output | `evidence/execution-results/` | Elias |
 | D7 | Javadoc and Google Java Style | all code | Everyone, final check by Elias |

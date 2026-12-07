@@ -2,7 +2,7 @@
 
 Owner: Elias.
 
-<!-- TODO(Elias): when the merged code runs, save the console output here:
+<!-- TODO(Elias): when the merged code runs, save the console output in the file phase1-demo-output.txt, in this folder:
 
     mvn -q compile exec:java > evidence/execution-results/phase1-demo-output.txt
 

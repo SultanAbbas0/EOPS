@@ -13,8 +13,8 @@ import java.math.BigDecimal;
 public interface PaymentMethod {
 
   /**
-   * Tries to pay an amount. A failed payment returns a result with success = false; it never
-   * throws.
+   * Tries to pay an amount of 0 or more (PaymentProcessor never passes a negative one). A declined
+   * payment returns a result with success = false; it never throws.
    *
    * @param amount the amount to pay
    * @return the outcome of the payment attempt
