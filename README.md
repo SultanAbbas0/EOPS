@@ -115,8 +115,7 @@ git pull origin main
 ### Your checklist
 
 Your checklist is **your issue on GitHub** (the **Issues** tab, the one with your name).
-Tick its boxes as you finish. That is what the whole team sees. (If you also use Sultan's team
-plan web page, its ticks are only a private reminder saved in your own browser.)
+Tick its boxes as you finish. That is what the whole team sees.
 
 Rules GitHub enforces:
 
