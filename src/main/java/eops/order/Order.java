@@ -51,8 +51,9 @@ public class Order {
    */
   public void addItem(Product product, int quantity) {
     // TODO(Khalid): throw IllegalStateException if status is not CREATED.
-    //  Tip: write a private helper requireCreated() and use it in every method that changes
-    //  items or the discount.
+    //  Tip: write a small private method requireCreated() that does this check, and call it
+    //  at the start of every method that changes items or the discount. The README's
+    //  "Java cheat sheet" shows it.
     // TODO(Khalid): throw IllegalArgumentException if product is null or quantity <= 0.
     // TODO(Khalid): if an item with product.getId() is already in items, add quantity to it.
     //  Otherwise add new OrderItem(product.getId(), quantity, product.getPrice()).
@@ -142,6 +143,7 @@ public class Order {
     // TODO(Khalid): throw IllegalArgumentException if status is null.
     // TODO(Khalid): throw IllegalStateException if the current status is PAID or CANCELLED,
     //  or if the new status is CREATED. Otherwise store the new status.
+    //  (So PAYMENT_FAILED -> PAYMENT_FAILED is allowed: a second failed try.)
   }
 
   /** Returns the date and time the order was created. */

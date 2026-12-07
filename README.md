@@ -27,15 +27,22 @@ All 17 files already exist with the agreed names. Your job is to replace every
 
 ## Set up (once)
 
+**Step 0:** Sultan invites you to the repo. Open the email from GitHub and click
+**Accept invitation**. You can't see the repo until you do.
+
+Your branch **already exists**: `sultan`, `khalid`, `yazan` or `elias`. You never create a
+branch.
+
 Everyone uses **Java 21** and **Maven 3.9**. The build stops with a message if you use another
 Java version. Pick one option.
 
 ### Option A – GitHub Codespaces (nothing to install, recommended)
 
 1. Open the repository on GitHub.
-2. Click **Code → Codespaces → Create codespace on main**.
-3. Wait 2–3 minutes. VS Code opens in the browser with Java 21, Maven and the Java extensions
-   ready, configured from `.devcontainer/devcontainer.json`.
+2. Top left there is a button that says **main**. Click it and pick **your name**.
+3. Click **Code → Codespaces → Create codespace on _your name_**.
+4. Wait 2–3 minutes. VS Code opens in the browser with Java 21, Maven and the Java extensions
+   ready, already on your branch.
 
 Every GitHub account gets free Codespaces hours each month. Stop the codespace when you finish
 (**Code → Codespaces → … → Stop**) so it does not use your hours.
@@ -46,6 +53,7 @@ Every GitHub account gets free Codespaces hours each month. Stop the codespace w
 2. **File → New → Project from Version Control**, paste the repository URL, sign in to GitHub.
 3. When IntelliJ asks for a JDK: **Download JDK → version 21 → Eclipse Temurin**.
 4. IntelliJ sees `pom.xml` and loads the project. Maven is built into IntelliJ.
+5. Bottom right, click the branch name (**main**) → **origin/_your name_** → **Checkout**.
 5. Google Java Style: download
    [intellij-java-google-style.xml](https://raw.githubusercontent.com/google/styleguide/gh-pages/intellij-java-google-style.xml),
    then **Settings → Editor → Code Style → ⚙ → Import Scheme → IntelliJ IDEA code style XML**.
@@ -74,8 +82,23 @@ git switch sultan
 git pull origin main
 ```
 
-When your classes are done, open a **pull request** from your branch into `main` on GitHub.
-Reviews: **Sultan ↔ Khalid**, **Yazan ↔ Elias**. Sultan merges into `main`.
+### How your code gets into `main`
+
+1. Push your finished classes to your branch.
+2. On GitHub: **Pull requests → New pull request**, base: `main`, compare: _your branch_ →
+   **Create pull request**.
+3. **Your buddy reads it first** and leaves comments: Khalid reads Sultan's, Sultan reads
+   Khalid's, Elias reads Yazan's, Yazan reads Elias's. Fix what they find and push again.
+4. **Sultan approves and merges.** Only his approval unlocks the merge. (His own pull request
+   he merges himself after Khalid has read it.)
+5. Order: Sultan, Khalid and Yazan merge first. **Elias merges last**, because `Main` uses
+   everyone's classes.
+
+### Your checklist
+
+Your checklist is **your issue on GitHub** (the **Issues** tab, the one with your name).
+Tick its boxes as you finish. That is what the whole team sees. Ticks on the team web page are
+only a private reminder saved in your own browser.
 
 Rules GitHub enforces:
 
@@ -86,7 +109,10 @@ Rules GitHub enforces:
 - Push only to **your own** branch. To change someone else's code, ask them or open a pull
   request into their branch.
 
-Every push is built on GitHub (the **Actions** tab). A green tick means it compiles.
+GitHub builds the code (the **Actions** tab): a green tick means it compiles and the style is
+right, a red cross means something is broken (click it to see what). If no tick or cross
+appears next to a pull request, start the check by hand: **Actions → Build → Run workflow** →
+pick the branch → **Run workflow**.
 
 ## Commands
 
@@ -109,6 +135,77 @@ In IntelliJ you can also right-click `Main.java` → **Run 'Main.main()'**.
 A method that still says `throw new UnsupportedOperationException("TODO")` is not written yet.
 Delete that line when you write the real code.
 
+## Trying your code
+
+- **Does it compile?** Run `mvn compile` in the terminal. `BUILD SUCCESS` means yes.
+- **Does it work?** You may put a `System.out.println(...)` anywhere while you test, but
+  **delete it before your pull request** (only `Main` prints in the final code).
+- **Imports:** when a class name is red, click it, then press **Alt+Enter** (IntelliJ) or
+  **Ctrl+.** (VS Code / Codespaces) and pick **Import**.
+
+## Java cheat sheet
+
+**Money (`BigDecimal`).** You can't use `+ - * /` or `<` `>` on `BigDecimal`. Use methods:
+
+```java
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
+BigDecimal a = new BigDecimal("30.00");          // make one from text, never from a double
+BigDecimal b = BigDecimal.valueOf(2);            // make one from an int
+
+a.add(b);                                        // a + b
+a.subtract(b);                                   // a - b
+a.multiply(b);                                   // a * b
+a.divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);  // a / 100, 2 decimals
+a.setScale(2, RoundingMode.HALF_UP);             // round to 2 decimals (29.995 -> 30.00)
+a.min(b);                                        // the smaller of the two
+
+a.compareTo(BigDecimal.ZERO) < 0                 // a < 0  (is it negative?)
+a.compareTo(b) > 0                               // a > b
+```
+
+`HALF_UP` is normal school rounding: 0.5 and above goes up.
+
+**Blank text.** "Blank" means null, empty or only spaces:
+
+```java
+if (id == null || id.isBlank()) {
+  throw new IllegalArgumentException("id must not be blank");
+}
+```
+
+**Read-only copies.** `List.copyOf(items)` makes a copy nobody can change. Return that, not your
+own list, so other classes can't add or remove things behind your back.
+
+**Helper method.** A small private method you write once and call from several places:
+
+```java
+private void requireCreated() {
+  if (status != OrderStatus.CREATED) {
+    throw new IllegalStateException("Order " + id + " can no longer be changed");
+  }
+}
+```
+
+## Words you'll see
+
+| Word | Meaning |
+| --- | --- |
+| Repository (repo) | The project folder on GitHub, with its full history. |
+| Branch | Your own copy of the code to work on. Yours has your name. |
+| Commit / push | Save a step locally / send your saved steps to GitHub. |
+| Pull request (PR) | Asking for your branch to be added to `main`. People read and approve it there. |
+| Merge | Adding a pull request's code into `main`. Only Sultan can approve it. |
+| CODEOWNERS | The file that tells GitHub Sultan must approve every pull request. |
+| Codespaces | VS Code running in your browser, already set up with Java 21 and Maven. |
+| Maven (`mvn`) | The tool that compiles and runs the project, the same way on every computer. |
+| Spotless | The Maven plugin that formats code in Google Java Style (`mvn spotless:apply`). |
+| Javadoc | The `/** ... */` comment above a class or method saying what it does. |
+| Interface | A list of methods a class promises to have, like `PaymentMethod`. |
+| Polymorphism | One call, different behaviour: `method.pay(amount)` works for a card or a transfer. |
+| Phase 2 | The next part of the course project, after this one (tests, a digital wallet). Not due now. |
+
 ## Team rules for the code
 
 - Money is `BigDecimal`, always rounded with `setScale(2, RoundingMode.HALF_UP)`.
@@ -119,8 +216,10 @@ Delete that line when you write the real code.
 - Adding a product that is already in the order adds to its quantity.
 - An order has at most one discount; a new one replaces the old one. A discount never takes the
   total below 0.
-- A card or account number ending in `0000` fails. A failed payment returns `success = false`
-  and does not throw.
+- A card or account number whose **last 4 digits are `0000`** fails (for example
+  `4111111111110000`). A failed payment returns `success = false` and does not throw. (A
+  **blank** card or account number is different: it is bad input, so the constructor throws
+  `IllegalArgumentException` before any payment is tried.)
 - Methods that return a list or set return `List.copyOf(...)` / `Set.copyOf(...)`, never `null`.
 - Only `eops.app.Main` prints to the console.
 - Javadoc on every public class and method. Google Java Style.
@@ -152,7 +251,7 @@ EOPS/
 | --- | --- | --- | --- |
 | D1 | Java code that compiles and runs | `src/main/java` | Everyone |
 | D2 | UML class diagram | `docs/uml/` | Khalid |
-| D3 | Design report, 3–5 pages | `docs/design-report.md` | Everyone, put together by Elias |
+| D3 | Design report, 3–5 pages: write it in `docs/design-report.md`, hand in the PDF | `docs/design-report.pdf` | Everyone, put together by Elias |
 | D4 | Collection usage table | `docs/collections-table.md` | Sultan |
 | D5 | This README, with the AI use note | `README.md` | Elias |
 | D6 | Demo console output | `evidence/execution-results/` | Elias |

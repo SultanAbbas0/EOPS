@@ -28,15 +28,23 @@ public class Main {
     // TODO(Elias): step 5. Print the subtotal.
     // TODO(Elias): step 6. Apply a PercentageDiscount and print the final amount. Then apply a
     //  FixedAmountDiscount (it replaces the first one) and print the final amount again.
-    // TODO(Elias): step 7. Pay with a card ending in 0000 to show a failed payment, then pay
-    //  again with a CreditCardPayment that works. Use a second order to show a
-    //  BankTransferPayment. Use one PaymentProcessor for all payments.
+    // TODO(Elias): step 7. Make one PaymentProcessor and always pay through it:
+    //  processor.process(order, new CreditCardPayment("4111111111110000"))
+    //  (do not call pay() yourself; process() also updates the order status).
+    //  a) Card whose last 4 digits are 0000 -> fails, order becomes PAYMENT_FAILED.
+    //  b) Pay the SAME order again with a working card, e.g. "4111111111111111" -> PAID.
+    //     (Retrying after PAYMENT_FAILED is allowed.)
+    //  c) Create a second order and pay it with new BankTransferPayment("JO12345678").
     // TODO(Elias): step 8. Print every PaymentResult with printResult.
     // TODO(Elias): step 9. Look up a product with catalog.getProduct(id) and an order with
     //  repository.getOrder(id), and print them.
     // TODO(Elias): also show one rejected bad input, e.g. a negative price, by catching the
     //  IllegalArgumentException and printing its message.
-    // Tip: IntelliJ adds the imports for you (Alt+Enter on a red class name).
+    // Tip: a step that uses a method nobody has written yet stops with
+    //  UnsupportedOperationException("TODO"). Write all steps now, and put the ones that crash
+    //  in comments (/* ... */) until that teammate's code is merged into main.
+    // Tip: when a class name is red, click it and press Alt+Enter (IntelliJ) or Ctrl+.
+    //  (VS Code / Codespaces) to add the import.
   }
 
   /**

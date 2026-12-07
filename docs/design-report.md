@@ -1,7 +1,9 @@
 # EOPS Phase 1 – Design Report (D3)
 
-Length when exported: 3 to 5 pages. Elias puts the final version together and exports it to PDF
-as `docs/design-report.pdf`. Each person writes the section for their own classes.
+Length when exported: 3 to 5 pages. Each person writes the section for their own classes in
+this file. Elias puts the final version together and saves it as a PDF, `docs/design-report.pdf`.
+**The PDF is what we hand in.** (Easy way: paste this text into Google Docs or Word, fix the
+layout, then **File → Download → PDF**.)
 
 Team: Sultan, Khalid, Yazan, Elias.
 

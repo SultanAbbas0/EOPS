@@ -11,6 +11,8 @@ Owner: Sultan. Ask each person to fill or check their rows.
 
 ## Why not another collection?
 
+The brief asks for 2 short answers explaining why we picked one collection instead of another.
+
 1. **Why a `Map` and not a `List` for the product catalog?**
    <!-- TODO(Sultan): finding by id, duplicates, speed. -->
 

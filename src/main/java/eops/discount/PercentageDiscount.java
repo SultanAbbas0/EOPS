@@ -18,14 +18,18 @@ public class PercentageDiscount implements DiscountStrategy {
    */
   public PercentageDiscount(BigDecimal percent) {
     // TODO(Yazan): throw IllegalArgumentException if percent is null, below 0 or above 100.
-    //  Tip: compare BigDecimals with compareTo, not equals.
+    //  Tip: compare BigDecimals with compareTo, not < or >:
+    //  percent.compareTo(BigDecimal.ZERO) < 0 means "below 0",
+    //  percent.compareTo(BigDecimal.valueOf(100)) > 0 means "above 100".
     this.percent = percent;
   }
 
   @Override
   public BigDecimal calculateDiscount(BigDecimal subtotal) {
-    // TODO(Yazan): return subtotal * percent / 100, rounded with
-    //  setScale(2, RoundingMode.HALF_UP).
+    // TODO(Yazan): return subtotal * percent / 100, rounded to 2 decimals.
+    //  BigDecimal has no * or /, so write it as:
+    //  subtotal.multiply(percent).divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP)
+    //  (add: import java.math.RoundingMode;). See "Java cheat sheet" in the README.
     throw new UnsupportedOperationException("TODO");
   }
 }

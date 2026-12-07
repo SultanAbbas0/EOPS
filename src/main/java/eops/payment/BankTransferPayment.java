@@ -21,12 +21,14 @@ public class BankTransferPayment implements PaymentMethod {
    */
   public BankTransferPayment(String accountNumber) {
     // TODO(Yazan): throw IllegalArgumentException if accountNumber is null or blank.
+    //  This is bad input, checked once here. It is NOT a rejected transfer: a rejected
+    //  transfer happens later in pay() and never throws.
     this.accountNumber = accountNumber;
   }
 
   @Override
   public PaymentResult pay(BigDecimal amount) {
-    // TODO(Yazan): if accountNumber ends with "0000", return a failed PaymentResult with a
+    // TODO(Yazan): if accountNumber.endsWith("0000"), return a failed PaymentResult with a
     //  message like "Transfer rejected". Otherwise return a successful result.
     //  Never throw for a rejected transfer.
     throw new UnsupportedOperationException("TODO");
