@@ -22,7 +22,7 @@ public class OrderRepository {
    */
   public void addOrder(Order order) {
     // TODO(Khalid): throw IllegalArgumentException if order is null or its id is already in
-    //  the map. Otherwise put it in the map.
+    //  the map (message "Duplicate order id: " + order.getId()). Otherwise put it in the map.
   }
 
   /**
@@ -33,7 +33,8 @@ public class OrderRepository {
    * @throws IllegalArgumentException if no order has that id
    */
   public Order getOrder(String id) {
-    // TODO(Khalid): return orders.get(id), but throw IllegalArgumentException if it is null.
+    // TODO(Khalid): return orders.get(id), but if that is null throw
+    //  new IllegalArgumentException("Unknown order id: " + id).
     throw new UnsupportedOperationException("TODO");
   }
 

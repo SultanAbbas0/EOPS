@@ -2,7 +2,8 @@
 
 Owner: Elias.
 
-<!-- TODO(Elias): when the merged code runs, save the console output in the file phase1-demo-output.txt, in this folder:
+<!-- TODO(Elias): when the merged code runs, save the console output in the file phase1-demo-output.txt, in this folder. Run this from
+the EOPS folder (where pom.xml is; a new Codespaces terminal already starts there):
 
     mvn -q compile exec:java > evidence/execution-results/phase1-demo-output.txt
 

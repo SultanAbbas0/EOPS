@@ -224,6 +224,10 @@ private void requireCreated() {
 | Merge | Adding a pull request's code into `main`. Only Sultan can approve it. |
 | CODEOWNERS | The file that tells GitHub Sultan must approve every pull request. |
 | Codespaces | VS Code running in your browser, already set up with Java 21 and Maven. |
+| Issue | A to-do page on GitHub (the **Issues** tab). Each of us has one with a checklist. |
+| Collaborator | Someone invited to the repo who can push to it. |
+| Actions | GitHub's robot that builds the code after each push or pull request (the **Actions** tab). Green tick = OK, red cross = broken. |
+| Force-push | Overwriting the history on GitHub with `git push --force`. Blocked here, so work can't be lost. |
 | Maven (`mvn`) | The tool that compiles and runs the project, the same way on every computer. |
 | Spotless | The Maven plugin that formats code in Google Java Style (`mvn spotless:apply`). |
 | Javadoc | The `/** ... */` comment above a class or method saying what it does. |
@@ -274,8 +278,10 @@ private void requireCreated() {
 - Methods that return a list or set return `List.copyOf(...)` / `Set.copyOf(...)`, never `null`.
 - Error messages say what was wrong and include the id, for example
   `"Duplicate product id: P1"` or `"Unknown order id: O9"`. When a constructor or an add
-  method gets a null or blank value, there is no id to show, so name the field instead:
-  `"Product id must not be blank"`, `"Product must not be null"`. A lookup shows the id as
+  method gets a null or blank value, there is no id to show, so name the class and field
+  instead: `"Product id must not be blank"`, `"Category name must not be blank"`,
+  `"Product price must not be null or negative"`, `"Product must not be null"`,
+  `"Duplicate order id: O1"`. A lookup shows the id as
   it is, so `getProduct(null)` gives `"Unknown product id: null"`. `removeProduct` uses the
   same message as `getProduct`.
 - Only `eops.app.Main` prints to the console. To print a product, order or item, `Main` uses
@@ -291,7 +297,7 @@ always `String` (for example `"P1"`, `"C1"`, `"O1"`).
 ```java
 // eops.product (Sultan)
 class Product
-  Product(String id, String name, BigDecimal price, String categoryId)   // negative price throws
+  Product(String id, String name, BigDecimal price, String categoryId)   // null or negative price throws
   String getId()
   String getName()
   BigDecimal getPrice()

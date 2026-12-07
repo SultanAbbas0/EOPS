@@ -55,7 +55,8 @@ public class Order {
     //  Tip: write a small private method requireCreated() that does this check, and call it
     //  at the start of every method that changes items or the discount. The README's
     //  "Java cheat sheet" shows it.
-    // TODO(Khalid): throw IllegalArgumentException if product is null or quantity <= 0.
+    // TODO(Khalid): then (status first, inputs second) throw IllegalArgumentException if
+    //  product is null or quantity <= 0.
     // TODO(Khalid): if an item with product.getId() is already in items, add quantity to it
     //  (item.setQuantity(item.getQuantity() + quantity)); it keeps its first unit price.
     //  Otherwise add new OrderItem(product.getId(), quantity, product.getPrice()).
