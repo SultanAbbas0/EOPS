@@ -14,8 +14,7 @@ import java.util.List;
  *
  * <p>Example: 2 x 30.00 + 1 x 40.00 gives a subtotal of 100.00. With a 10% discount the final
  * amount is 90.00. If a fixed 150.00 discount is applied after that, it replaces the 10% one
- * (discounts never stack), it is capped at the subtotal (100.00 off), and the final amount is
- * 0.00.
+ * (discounts never stack), it is capped at the subtotal (100.00 off), and the final amount is 0.00.
  *
  * <p>Owner: Khalid.
  */
