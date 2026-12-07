@@ -26,9 +26,9 @@ public class PercentageDiscount implements DiscountStrategy {
 
   @Override
   public BigDecimal calculateDiscount(BigDecimal subtotal) {
-    // TODO(Yazan): return subtotal * percent / 100, rounded to 2 decimals.
-    //  BigDecimal has no * or /, so write it as:
-    //  subtotal.multiply(percent).divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP)
+    // TODO(Yazan): the discount is subtotal times percent, divided by 100 (once), rounded to
+    //  2 decimals. Example: 100.00 and 10 gives 10.00. In Java this is the whole line:
+    //  return subtotal.multiply(percent).divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
     //  (add: import java.math.RoundingMode;). See "Java cheat sheet" in the README.
     throw new UnsupportedOperationException("TODO");
   }

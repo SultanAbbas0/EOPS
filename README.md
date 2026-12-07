@@ -20,7 +20,7 @@ All 17 files already exist with the agreed names. Your job is to replace every
 
 | Date | What |
 | --- | --- |
-| Mon 7 Dec | Classes written, pull request opened |
+| Mon 7 Dec | Classes written, pull request opened (everyone, Elias too) |
 | Tue 8 Dec | Everything merged into `main`, the demo runs |
 | Wed 9 Dec | Documents done (UML, report, collections table, README, demo output) |
 | **Thu 10 Dec** | **Submit Phase 1** |
@@ -28,7 +28,8 @@ All 17 files already exist with the agreed names. Your job is to replace every
 ## Set up (once)
 
 **Step 0:** Sultan invites you to the repo. Open the email from GitHub and click
-**Accept invitation**. You can't see the repo until you do.
+**Accept invitation**. You can't see the repo until you do. (Sultan owns the repo, so he skips
+this step.)
 
 Your branch **already exists**: `sultan`, `khalid`, `yazan` or `elias`. You never create a
 branch.
@@ -89,10 +90,11 @@ git pull origin main
    **Create pull request**.
 3. **Your buddy reads it first** and leaves comments: Khalid reads Sultan's, Sultan reads
    Khalid's, Elias reads Yazan's, Yazan reads Elias's. Fix what they find and push again.
-4. **Sultan approves and merges.** Only his approval unlocks the merge. (His own pull request
-   he merges himself after Khalid has read it.)
-5. Order: Sultan, Khalid and Yazan merge first. **Elias merges last**, because `Main` uses
-   everyone's classes.
+4. **Sultan approves and merges.** For Khalid, Yazan and Elias, only Sultan's approval unlocks
+   the merge. Sultan's own pull request: Khalid reads it, then Sultan merges it himself. GitHub
+   lets the repo owner merge without an approval, because nobody can approve their own.
+5. Order: Sultan, Khalid and Yazan are merged first. Elias opens his pull request on Mon 7 Dec
+   like everyone, but **Sultan merges it last**, because `Main` uses everyone's classes.
 
 ### Your checklist
 
@@ -212,7 +214,8 @@ private void requireCreated() {
 - Bad input (null, blank, negative, unknown id): throw `IllegalArgumentException`.
 - An action not allowed in the order's current status: throw `IllegalStateException`.
 - Order status: `CREATED → PAID | PAYMENT_FAILED | CANCELLED`, `PAYMENT_FAILED → PAID | PAYMENT_FAILED | CANCELLED`.
-  `PAID` and `CANCELLED` are final.
+  `PAID` and `CANCELLED` are final. (`PAYMENT_FAILED → PAYMENT_FAILED` is not a typo: it means a
+  second payment attempt that also failed.)
 - Adding a product that is already in the order adds to its quantity.
 - An order has at most one discount; a new one replaces the old one. A discount never takes the
   total below 0.
