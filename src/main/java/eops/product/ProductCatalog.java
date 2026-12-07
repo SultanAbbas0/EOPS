@@ -25,7 +25,8 @@ public class ProductCatalog {
   public void addProduct(Product product) {
     // TODO(Sultan): throw IllegalArgumentException if product is null.
     // TODO(Sultan): throw IllegalArgumentException if products already contains its id
-    //  (products.containsKey(...)). Otherwise put it in the map.
+    //  (products.containsKey(...)), message: "Duplicate product id: " + product.getId().
+    //  Otherwise put it in the map.
   }
 
   /**
@@ -36,7 +37,8 @@ public class ProductCatalog {
    * @throws IllegalArgumentException if no product has that id
    */
   public Product getProduct(String id) {
-    // TODO(Sultan): return products.get(id), but throw IllegalArgumentException if it is null.
+    // TODO(Sultan): return products.get(id), but if that is null throw
+    //  new IllegalArgumentException("Unknown product id: " + id).
     throw new UnsupportedOperationException("TODO");
   }
 

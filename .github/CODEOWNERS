@@ -1,2 +1,4 @@
 # Sultan must approve every pull request into main, for every file.
+# Sultan's own pull requests: nobody can approve their own, so as the repo owner he merges them
+# himself after Khalid has read them.
 * @SultanAbbas0

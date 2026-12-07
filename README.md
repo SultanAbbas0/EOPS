@@ -27,10 +27,12 @@ teammate's method before they have written it. You only wait on them to **run** 
 | **Sultan** | Nobody. Start first. | Khalid: `Product` with `getId()` and `getPrice()`. Elias: `ProductCatalog`, `CategoryRegistry`. |
 | **Khalid** | Sultan: `Product`. Yazan: `DiscountStrategy` (already written, it's an interface). | Yazan: `Order.getFinalAmount()` and `setStatus(...)`. Elias: `Order`, `OrderRepository`. |
 | **Yazan** | Khalid: `Order.getFinalAmount()`, `getStatus()`, `setStatus(...)`. | Khalid: the two discounts. Elias: discounts, payments, `PaymentProcessor`. |
-| **Elias** | Everyone: `Main` uses every class. | Nobody waits on him. His pull request is merged last. |
+| **Elias** | Everyone: `Main` uses every class. | Nobody needs his code (but he needs everyone's). His pull request is merged last. |
 
 Tip for Khalid: to test discounts before Yazan's are merged, use a made-up one that always takes
-10 off: `order.applyDiscount(subtotal -> new BigDecimal("10.00"));`
+10 off: `order.applyDiscount(subtotal -> new BigDecimal("10.00"));`. The `subtotal -> ...`
+part is a **lambda**: a short way to write a `DiscountStrategy` on the spot. It works because
+`DiscountStrategy` has only one method, `calculateDiscount`.
 
 ## Deadlines (Phase 1)
 
@@ -222,6 +224,15 @@ private void requireCreated() {
 | Interface | A list of methods a class promises to have, like `PaymentMethod`. |
 | Polymorphism | One call, different behaviour: `method.pay(amount)` works for a card or a transfer. |
 | Phase 2 | The next part of the course project, after this one (tests, a digital wallet). Not due now. |
+| The brief | The course's Project Description PDF (on the course page). It lists D1–D7 and the grading. |
+| List / Set / Map | Java collections. `List`: items in order (`ArrayList`). `Set`: no duplicates (`HashSet`). `Map`: finds a value by its key, like product id → product (`HashMap`). |
+| Exception, throw | `throw new IllegalArgumentException("message")` stops the method and reports an error. `@throws` in Javadoc says when that happens. |
+| enum | A fixed list of values, like `OrderStatus`: `CREATED`, `PAID`, `PAYMENT_FAILED`, `CANCELLED`. |
+| instanceof | Java's way to ask "is this object a `CreditCardPayment`?". We never use it: the interface already covers every payment type. |
+| Lambda (`x -> ...`) | A short way to write an object of a one-method interface on the spot. |
+| Google Java Style | Google's formatting rules: 2-space indent, braces on the same line, `OrderItem` for classes, `orderItems` for variables. `mvn spotless:apply` does it for you. |
+| UML class diagram | A drawing of the classes (boxes with fields and methods) and the lines between them. |
+| JUnit | The testing tool for Phase 2. Not needed now. |
 
 ## Team rules for the code
 
@@ -231,15 +242,22 @@ private void requireCreated() {
 - Order status: `CREATED → PAID | PAYMENT_FAILED | CANCELLED`, `PAYMENT_FAILED → PAID | PAYMENT_FAILED | CANCELLED`.
   `PAID` and `CANCELLED` are final. (`PAYMENT_FAILED → PAYMENT_FAILED` is not a typo: it means a
   second payment attempt that also failed.)
-- Adding a product that is already in the order adds to its quantity.
-- An order has at most one discount; a new one replaces the old one. A discount never takes the
-  total below 0.
+- Adding a product that is already in the order adds to its quantity. The line keeps the unit
+  price it got the first time.
+- An order has at most one discount; a new one replaces the old one, and
+  `applyDiscount(null)` removes it. A discount never takes the total below 0.
+- `ProductCatalog` does not check categories. `Main` registers the categories first and checks
+  `registry.exists(categoryId)` before adding a product. `getProductsByCategory` returns an
+  empty list for an unknown category.
 - A card or account number whose **last 4 digits are `0000`** fails (for example
-  `4111111111110000`). A failed payment returns `success = false` and does not throw. (A
+  `4111111111110000`). Numbers are written without spaces. A failed payment returns `success = false` and does not throw. (A
   **blank** card or account number is different: it is bad input, so the constructor throws
   `IllegalArgumentException` before any payment is tried.)
 - Methods that return a list or set return `List.copyOf(...)` / `Set.copyOf(...)`, never `null`.
-- Only `eops.app.Main` prints to the console.
+- Error messages say what was wrong and include the id, for example
+  `"Duplicate product id: P1"` or `"Unknown order id: O9"`.
+- Only `eops.app.Main` prints to the console. To print a product, order or item, `Main` uses
+  the getters, for example `item.getProductId() + " x" + item.getQuantity() + " = " + item.getTotal()`.
 - Javadoc on every public class and method. Google Java Style.
 
 ## The names we use
@@ -264,6 +282,7 @@ class Category
   String getName()
 
 class ProductCatalog
+  ProductCatalog()                                     // empty catalog
   void addProduct(Product product)
   Product getProduct(String id)                        // throws if the id is unknown
   List<Product> getAllProducts()
@@ -272,6 +291,7 @@ class ProductCatalog
   List<Product> getProductsByCategory(String categoryId)
 
 class CategoryRegistry
+  CategoryRegistry()                                   // no categories yet
   void registerCategory(Category category)
   boolean exists(String categoryId)
   Set<String> getCategoryIds()
@@ -295,13 +315,14 @@ class Order
   void removeItem(String productId)
   List<OrderItem> getItems()
   BigDecimal getSubtotal()                             // before discount
-  void applyDiscount(DiscountStrategy discount)        // replaces any earlier discount
+  void applyDiscount(DiscountStrategy discount)        // replaces any earlier one; null removes it
   BigDecimal getFinalAmount()                          // after discount, never below 0
   OrderStatus getStatus()
   void setStatus(OrderStatus status)
   LocalDateTime getCreatedAt()
 
 class OrderRepository
+  OrderRepository()                                    // no orders yet
   void addOrder(Order order)
   Order getOrder(String id)                            // throws if the id is unknown
   List<Order> getAllOrders()
@@ -335,6 +356,7 @@ class BankTransferPayment implements PaymentMethod
   BankTransferPayment(String accountNumber)            // last 4 digits 0000 = rejected
 
 class PaymentProcessor
+  PaymentProcessor()
   PaymentResult process(Order order, PaymentMethod method)
       // throws IllegalStateException if the order is already PAID or CANCELLED;
       // otherwise pays order.getFinalAmount() and sets the order to PAID or PAYMENT_FAILED

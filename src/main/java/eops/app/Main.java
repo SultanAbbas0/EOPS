@@ -34,7 +34,8 @@ public class Main {
     //  registry.exists(categoryId) before adding each product.
     // TODO(Elias): step 3. Create an OrderRepository and an Order, and add the order to it.
     // TODO(Elias): step 4. Add several products to the order with different quantities.
-    //  Print each item.
+    //  Print each item of order.getItems() with its getters, for example:
+    //  item.getProductId() + " x" + item.getQuantity() + " = " + item.getTotal()
     // TODO(Elias): step 5. Print the subtotal.
     // TODO(Elias): step 6. Apply a PercentageDiscount and print the final amount. Then apply a
     //  FixedAmountDiscount (it replaces the first one) and print the final amount again.
@@ -47,7 +48,8 @@ public class Main {
     //  c) Create a second order and pay it with new BankTransferPayment("JO12345678").
     // TODO(Elias): step 8. Print every PaymentResult with printResult.
     // TODO(Elias): step 9. Look up a product with catalog.getProduct(id) and an order with
-    //  repository.getOrder(id), and print them.
+    //  repository.getOrder(id), and print them with their getters, for example
+    //  product.getName() + " " + product.getPrice() and order.getId() + " " + order.getStatus().
     // TODO(Elias): also show one rejected bad input, e.g. a negative price, by catching the
     //  IllegalArgumentException and printing its message.
     // Tip: a step that uses a method nobody has written yet stops with
