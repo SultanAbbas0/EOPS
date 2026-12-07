@@ -23,7 +23,7 @@ public class ProductCatalog {
    * @throws IllegalArgumentException if product is null or a product with the same id exists
    */
   public void addProduct(Product product) {
-    // TODO(Sultan): throw IllegalArgumentException if product is null.
+    // TODO(Sultan): throw IllegalArgumentException("Product must not be null") if product is null.
     // TODO(Sultan): throw IllegalArgumentException if products already contains its id
     //  (products.containsKey(...)), message: "Duplicate product id: " + product.getId().
     //  Otherwise put it in the map.

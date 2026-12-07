@@ -74,7 +74,8 @@ public class Main {
    */
   private static void printResult(PaymentResult result) {
     // TODO(Elias): print the method, amount, success or failure, and message on one line,
-    //  for example: "Credit card | 100.00 | FAILED | Card declined".
+    //  for example: "Credit card | 85.00 | FAILED | Card declined" (that is r1 with the sample
+    //  data; r2 is the same with SUCCESS, r3 is "Bank transfer | 55.50 | SUCCESS | ...").
     //  Use result.getMethod(), getAmount(), isSuccess() and getMessage().
   }
 }

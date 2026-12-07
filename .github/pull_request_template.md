@@ -11,4 +11,4 @@
 - [ ] Money uses `BigDecimal` with `setScale(2, RoundingMode.HALF_UP)`
 - [ ] Lists and sets are returned with `List.copyOf` / `Set.copyOf`, never `null`
 - [ ] No `System.out` outside `eops.app.Main`
-- [ ] My buddy read it first (Khalid ↔ Sultan, Elias ↔ Yazan); then Sultan approves and merges
+- [ ] My buddy read it first (Khalid ↔ Sultan, Elias ↔ Yazan); then Sultan approves and merges (his own pull request he merges himself)

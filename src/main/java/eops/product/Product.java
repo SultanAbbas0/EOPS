@@ -26,7 +26,7 @@ public class Product {
   public Product(String id, String name, BigDecimal price, String categoryId) {
     // TODO(Sultan): throw IllegalArgumentException if id, name or categoryId is null or blank,
     //  or if price is null or negative.
-    // TODO(Sultan): store the price rounded: price.setScale(2, RoundingMode.HALF_UP).
+    // TODO(Sultan): store the price rounded: this.price = price.setScale(2, RoundingMode.HALF_UP).
     this.id = id;
     this.name = name;
     this.price = price;
@@ -61,6 +61,6 @@ public class Product {
    */
   public void setPrice(BigDecimal price) {
     // TODO(Sultan): throw IllegalArgumentException if price is null or negative,
-    //  then store it rounded to 2 decimals (setScale(2, RoundingMode.HALF_UP)).
+    //  then store it rounded: this.price = price.setScale(2, RoundingMode.HALF_UP).
   }
 }

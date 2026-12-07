@@ -140,7 +140,7 @@ pick the branch → **Run workflow**.
 | What | Command |
 | --- | --- |
 | Compile | `mvn compile` |
-| Run the demo | `mvn -q compile exec:java` |
+| Run the demo | `mvn -q compile exec:java` (`-q` hides Maven's own messages, so you only see what `Main` prints) |
 | Run the tests (Phase 2) | `mvn test` |
 | Format all code in Google Java Style | `mvn spotless:apply` |
 | Check the style only | `mvn spotless:check` |
@@ -160,13 +160,17 @@ Delete that line when you write the real code.
 
 - **Does it compile?** Run `mvn compile` in the terminal. `BUILD SUCCESS` means yes.
 - **Does it work?** You may put a `System.out.println(...)` anywhere while you test, but
-  **delete it before your pull request** (only `Main` prints in the final code).
+  **delete it before your pull request** (only `Main` prints in the final code). To try your
+  class before `Main` is written, put a few test lines at the top of `Main.main` on your own
+  branch, run `mvn -q compile exec:java`, and delete them again before your pull request.
 - **Imports:** when a class name is red, click it, then press **Alt+Enter** (IntelliJ) or
   **Ctrl+.** (VS Code / Codespaces) and pick **Import**.
 
 ## Java cheat sheet
 
-**Money (`BigDecimal`).** You can't use `+ - * /` or `<` `>` on `BigDecimal`. Use methods:
+**Money (`BigDecimal`).** You can't use `+ - * /` or `<` `>` on `BigDecimal`. Use methods.
+Each one gives back a **new** number and leaves `a` unchanged, so always keep the result
+(`a = a.setScale(...)`, `return a.add(b)`). A line like `a.setScale(...);` on its own does nothing.
 
 ```java
 import java.math.BigDecimal;
@@ -179,7 +183,7 @@ a.add(b);                                        // a + b
 a.subtract(b);                                   // a - b
 a.multiply(b);                                   // a * b
 a.divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);  // a / 100, 2 decimals
-a.setScale(2, RoundingMode.HALF_UP);             // round to 2 decimals (29.995 -> 30.00)
+a = a.setScale(2, RoundingMode.HALF_UP);         // round to 2 decimals (29.995 -> 30.00)
 a.min(b);                                        // the smaller of the two
 
 a.compareTo(BigDecimal.ZERO) < 0                 // a < 0  (is it negative?)
@@ -281,7 +285,9 @@ private void requireCreated() {
   method gets a null or blank value, there is no id to show, so name the class and field
   instead: `"Product id must not be blank"`, `"Category name must not be blank"`,
   `"Product price must not be null or negative"`, `"Product must not be null"`,
-  `"Duplicate order id: O1"`. A lookup shows the id as
+  `"Duplicate order id: O1"`. For any other class and field use the same pattern, for example
+  `"Order id must not be blank"` or `"Percent must be between 0 and 100"`: the exact words don't
+  matter, as long as the message says which class and field were wrong. A lookup shows the id as
   it is, so `getProduct(null)` gives `"Unknown product id: null"`. `removeProduct` uses the
   same message as `getProduct`.
 - Only `eops.app.Main` prints to the console. To print a product, order or item, `Main` uses
@@ -426,7 +432,7 @@ EOPS/
 | D4 | Collection usage table, plus 2 short answers | `docs/collections-table.md` | Sultan (Khalid fills his 2 rows) |
 | D5 | This README, with the AI use note | `README.md` | Elias |
 | D6 | Demo console output | `evidence/execution-results/` | Elias |
-| D7 | Javadoc and Google Java Style | all code | Everyone, final check by Elias |
+| D7 | Javadoc and Google Java Style | all code | Everyone, final check by Elias: every public class and method has a `/** ... */` comment, and `mvn spotless:apply` has been run |
 
 ## Use of AI
 
