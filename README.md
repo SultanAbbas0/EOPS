@@ -77,6 +77,15 @@ git pull origin main
 When your classes are done, open a **pull request** from your branch into `main` on GitHub.
 Reviews: **Sultan ↔ Khalid**, **Yazan ↔ Elias**. Sultan merges into `main`.
 
+Rules GitHub enforces:
+
+- Nobody can push to `main` directly. Code reaches `main` only through a pull request that
+  **Sultan approves** (he is the code owner in `.github/CODEOWNERS`).
+- If you push new commits after Sultan approves, he has to approve again.
+- No branch can be deleted or force-pushed, so nobody can wipe anyone's work.
+- Push only to **your own** branch. To change someone else's code, ask them or open a pull
+  request into their branch.
+
 Every push is built on GitHub (the **Actions** tab). A green tick means it compiles.
 
 ## Commands
