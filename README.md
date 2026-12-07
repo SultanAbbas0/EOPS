@@ -54,7 +54,7 @@ Every GitHub account gets free Codespaces hours each month. Stop the codespace w
 3. When IntelliJ asks for a JDK: **Download JDK → version 21 → Eclipse Temurin**.
 4. IntelliJ sees `pom.xml` and loads the project. Maven is built into IntelliJ.
 5. Bottom right, click the branch name (**main**) → **origin/_your name_** → **Checkout**.
-5. Google Java Style: download
+6. Google Java Style: download
    [intellij-java-google-style.xml](https://raw.githubusercontent.com/google/styleguide/gh-pages/intellij-java-google-style.xml),
    then **Settings → Editor → Code Style → ⚙ → Import Scheme → IntelliJ IDEA code style XML**.
    Format a file with **Ctrl+Alt+L**.
