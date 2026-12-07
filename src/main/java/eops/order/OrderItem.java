@@ -5,8 +5,8 @@ import java.math.BigDecimal;
 /**
  * One product line in an order: which product, how many, and the price per unit.
  *
- * <p>The unit price is saved when the item is created, so later price changes in the catalog do
- * not change orders that already exist.
+ * <p>The unit price is saved when the item is created, so later price changes in the catalog do not
+ * change orders that already exist.
  *
  * <p>Owner: Khalid.
  */

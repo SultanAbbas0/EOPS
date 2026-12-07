@@ -5,8 +5,8 @@ import java.math.BigDecimal;
 /**
  * Takes a fixed amount off the subtotal, but never more than the subtotal.
  *
- * <p>For example, 15.00 off a 100.00 order is 15.00 off; 150.00 off a 100.00 order is only
- * 100.00 off.
+ * <p>For example, 15.00 off a 100.00 order is 15.00 off; 150.00 off a 100.00 order is only 100.00
+ * off.
  *
  * <p>Owner: Yazan.
  */

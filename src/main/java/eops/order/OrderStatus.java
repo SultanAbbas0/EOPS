@@ -3,8 +3,8 @@ package eops.order;
 /**
  * The states an order can be in.
  *
- * <p>Allowed changes: CREATED can go to PAID, PAYMENT_FAILED or CANCELLED. PAYMENT_FAILED can go
- * to PAID, PAYMENT_FAILED or CANCELLED. PAID and CANCELLED are final.
+ * <p>Allowed changes: CREATED can go to PAID, PAYMENT_FAILED or CANCELLED. PAYMENT_FAILED can go to
+ * PAID, PAYMENT_FAILED or CANCELLED. PAID and CANCELLED are final.
  *
  * <p>Owner: Khalid.
  */

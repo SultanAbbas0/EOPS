@@ -8,8 +8,8 @@ import java.util.Map;
 /**
  * Stores the shop's products and finds them by id.
  *
- * <p>Uses a {@code Map} from product id to product, so finding a product by id is instant and
- * each id appears only once.
+ * <p>Uses a {@code Map} from product id to product, so finding a product by id is instant and each
+ * id appears only once.
  *
  * <p>Owner: Sultan.
  */
