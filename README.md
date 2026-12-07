@@ -5,6 +5,10 @@ categories, builds customer orders, applies discounts and simulates payments.
 
 Team: **Sultan, Khalid, Yazan, Elias**
 
+**New here?** Read this file from top to bottom once. If it's a lot, you can give it to an AI
+assistant to explain and walk you through the set-up: see
+[Getting help from an AI](#getting-help-from-an-ai).
+
 | Package | Classes | Owner |
 | --- | --- | --- |
 | `eops.product` | `Product`, `Category`, `ProductCatalog`, `CategoryRegistry` | Sultan |
@@ -35,6 +39,56 @@ subtotal): `order.applyDiscount(subtotal -> new BigDecimal("10.00"));`. The `sub
 part is a **lambda**: a short way to write a `DiscountStrategy` on the spot. It works because
 `DiscountStrategy` has only one method, `calculateDiscount`.
 
+### Each person's checklist and documents
+
+| Who | Checklist (GitHub issue) | Buddy who reads your pull request | Documents |
+| --- | --- | --- | --- |
+| **Sultan** | #1 | Khalid | D3 section 2 (and paste the collections table into section 6); D4 collections table with its 2 short answers |
+| **Khalid** | #2 | Sultan | D2 UML diagram of all 17 classes; D3 section 3; his 2 rows in the D4 table |
+| **Yazan** | #3 | Elias | D3 section 4 (about 1 page: the two interfaces, polymorphism, how a digital wallet fits in Phase 2) |
+| **Elias** | #4 | Yazan | D3 sections 1, 5 and 7, then the whole report as a PDF; D5 AI note; D6 demo output; D7 final Javadoc check |
+
+The D3 sections are the headings in `docs/design-report.md`. Your issue (the **Issues** tab)
+has the full checklist.
+
+## Getting help from an AI
+
+You can give this README to an AI assistant (ChatGPT, Claude, Gemini, Copilot…) and let it
+explain the project and guide you through the set-up. How:
+
+1. Open a new chat with the AI.
+2. Copy the prompt below, put **your name** in the first line, and send it.
+3. Then paste this whole README (open `README.md` on GitHub, click the **Raw** button, select
+   all and copy). If the AI asks for your issue or one of your files, paste that too.
+   (An AI that can open the repo itself, like Copilot in Codespaces, can just read the files.)
+
+```text
+I am [YOUR NAME], one of 4 students (Sultan, Khalid, Yazan, Elias) on a Java course project
+called EOPS. After this message I will paste the project's README.md. It is the only source of
+truth for the project: our roles, deadlines, set-up, team rules and the exact class and method
+names. Please:
+
+1. Explain the project in 3-4 simple sentences.
+2. Tell me MY part: my classes and package, my documents, my GitHub issue number, my buddy who
+   reads my pull request, who I wait on, who waits on me, and my deadlines.
+3. Walk me through the set-up ("Set up (once)", Option A Codespaces unless I say otherwise)
+   ONE step at a time. Wait for me to say "done" before the next step. If I get an error,
+   help me fix it before moving on.
+4. Then show me how to find my TODOs (search "TODO(<my name>)"), and go through my files one
+   at a time. I will paste each file. For each TODO, explain in simple words what it asks.
+5. At the end, walk me through committing, pushing and opening my pull request, exactly as
+   the README says ("Daily workflow" and "How your code gets into main").
+
+Rules for you:
+- Use simple words and short answers. Explain any new word the first time you use it.
+- Follow the README exactly. Never rename a class, method or file, never change another
+  person's files, and use the README's "Team rules for the code" and "The names we use".
+- If the README does not answer something, say so and tell me to ask in the team group chat.
+  Do not invent a rule.
+- If you write code for me, explain every line so I can explain it myself in the demo, and
+  remind me that our README has a "Use of AI" section where I must say how I used AI.
+```
+
 ## Deadlines (Phase 1)
 
 | Date | What |
@@ -47,7 +101,7 @@ part is a **lambda**: a short way to write a `DiscountStrategy` on the spot. It 
 ## Set up (once)
 
 **Step 0:** Sultan invites you to the repo. Open the email from GitHub and click
-**Accept invitation**. You can't see the repo until you do. (Sultan owns the repo, so he skips
+**Accept invitation** (or open https://github.com/SultanAbbas0/EOPS/invitations while signed in). You can't see the repo until you do. (Sultan owns the repo, so he skips
 this step.)
 
 Your branch **already exists**: `sultan`, `khalid`, `yazan` or `elias`. You never create a
