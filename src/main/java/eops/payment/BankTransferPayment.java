@@ -21,6 +21,7 @@ public class BankTransferPayment implements PaymentMethod {
    */
   public BankTransferPayment(String accountNumber) {
     // TODO(Yazan): throw IllegalArgumentException if accountNumber is null or blank.
+    //  Any other text is accepted: no length or digit check.
     //  This is bad input, checked once here. It is NOT a rejected transfer: a rejected
     //  transfer happens later in pay() and never throws.
     this.accountNumber = accountNumber;

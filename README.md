@@ -30,7 +30,8 @@ teammate's method before they have written it. You only wait on them to **run** 
 | **Elias** | Everyone: `Main` uses every class. | Nobody needs his code (but he needs everyone's). His pull request is merged last. |
 
 Tip for Khalid: to test discounts before Yazan's are merged, use a made-up one that always takes
-10 off: `order.applyDiscount(subtotal -> new BigDecimal("10.00"));`. The `subtotal -> ...`
+10 off (try it on an order of at least 10.00, since a real discount is never more than the
+subtotal): `order.applyDiscount(subtotal -> new BigDecimal("10.00"));`. The `subtotal -> ...`
 part is a **lambda**: a short way to write a `DiscountStrategy` on the spot. It works because
 `DiscountStrategy` has only one method, `calculateDiscount`.
 
@@ -122,7 +123,8 @@ Tick its boxes as you finish. That is what the whole team sees.
 Rules GitHub enforces:
 
 - Nobody can push to `main` directly. Code reaches `main` only through a pull request that
-  **Sultan approves** (he is the code owner in `.github/CODEOWNERS`).
+  **Sultan approves** (he is the code owner in `.github/CODEOWNERS`). The one exception is
+  Sultan's own pull request: Khalid reads it, then Sultan merges it himself (step 4 above).
 - If you push new commits after Sultan approves, he has to approve again.
 - No branch can be deleted or force-pushed, so nobody can wipe anyone's work.
 - Push only to **your own** branch. To change someone else's code, ask them or open a pull
@@ -194,8 +196,12 @@ if (id == null || id.isBlank()) {
 }
 ```
 
-**Read-only copies.** `List.copyOf(items)` makes a copy nobody can change. Return that, not your
-own list, so other classes can't add or remove things behind your back.
+**Read-only copies.** `List.copyOf(items)` makes a copy nobody can change (`Set.copyOf(...)`
+does the same for a set). Return that, not your own list, so other classes can't add or remove
+things behind your back.
+
+**Checking text.** `cardNumber.endsWith("0000")` is `true` when the text ends with those 4
+characters. `text.isBlank()` is `true` when it is empty or only spaces.
 
 **Helper method.** A small private method you write once and call from several places:
 
@@ -233,6 +239,11 @@ private void requireCreated() {
 | Google Java Style | Google's formatting rules: 2-space indent, braces on the same line, `OrderItem` for classes, `orderItems` for variables. `mvn spotless:apply` does it for you. |
 | UML class diagram | A drawing of the classes (boxes with fields and methods) and the lines between them. |
 | JUnit | The testing tool for Phase 2. Not needed now. |
+| `private` / `final` | `private`: only this class can use the field or method. `final`: the field is set once, in the constructor, and never changes. |
+| Repository (Java class) | A class that stores objects and finds them by id, like `OrderRepository`. Not the same as the GitHub repo. |
+| `LocalDateTime` | Java's date-and-time type (already imported in `Order.java`). `LocalDateTime.now()` gives the current time. |
+| `@param`, `@return`, `{@link X}` | Javadoc tags: one parameter, what the method gives back, a clickable link to class `X`. |
+| draw.io (`.drawio`) | A free diagram tool: app.diagrams.net in the browser, or the Draw.io extension in VS Code. |
 
 ## Team rules for the code
 
@@ -250,9 +261,13 @@ private void requireCreated() {
   `registry.exists(categoryId)` before adding a product. `getProductsByCategory` returns an
   empty list for an unknown category.
 - A card or account number whose **last 4 digits are `0000`** fails (for example
-  `4111111111110000`). Numbers are written without spaces. A failed payment returns `success = false` and does not throw. (A
-  **blank** card or account number is different: it is bad input, so the constructor throws
-  `IllegalArgumentException` before any payment is tried.)
+  `4111111111110000`). Numbers are written without spaces. Any other non-blank number works:
+  there is no length or digit check. A failed payment returns `success = false` and does not
+  throw. (A **blank** card or account number is different: it is bad input, so the constructor
+  throws `IllegalArgumentException` before any payment is tried.)
+- An order whose final amount is 0.00 is still paid normally through `process()`.
+- `new PaymentResult(...)` throws `IllegalArgumentException` if the amount is null or negative,
+  or the method or message is null or blank. An amount of 0.00 is fine.
 - Methods that return a list or set return `List.copyOf(...)` / `Set.copyOf(...)`, never `null`.
 - Error messages say what was wrong and include the id, for example
   `"Duplicate product id: P1"` or `"Unknown order id: O9"`.
@@ -393,7 +408,7 @@ EOPS/
 | No. | What | Where | Owner |
 | --- | --- | --- | --- |
 | D1 | Java code that compiles and runs | `src/main/java` | Everyone |
-| D2 | UML class diagram | `docs/uml/` | Khalid |
+| D2 | UML class diagram of all 17 classes (the whole team's, Khalid draws it) | `docs/uml/` | Khalid |
 | D3 | Design report, 3–5 pages: write it in `docs/design-report.md`, hand in the PDF | `docs/design-report.pdf` | Everyone, put together by Elias |
 | D4 | Collection usage table | `docs/collections-table.md` | Sultan |
 | D5 | This README, with the AI use note | `README.md` | Elias |

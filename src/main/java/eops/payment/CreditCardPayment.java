@@ -20,6 +20,7 @@ public class CreditCardPayment implements PaymentMethod {
    */
   public CreditCardPayment(String cardNumber) {
     // TODO(Yazan): throw IllegalArgumentException if cardNumber is null or blank.
+    //  Any other text is accepted: no length or digit check.
     //  This is bad input, checked once here. It is NOT a declined payment: a declined
     //  payment happens later in pay() and never throws.
     this.cardNumber = cardNumber;

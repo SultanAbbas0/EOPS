@@ -31,8 +31,9 @@ public class Main {
 
     // TODO(Elias): step 1. Create a CategoryRegistry and register at least 2 categories.
     // TODO(Elias): step 2. Create a ProductCatalog and add at least 3 products. Check
-    //  registry.exists(categoryId) before adding each product.
-    // TODO(Elias): step 3. Create an OrderRepository and an Order, and add the order to it.
+    //  registry.exists(categoryId) before adding each product. If it is false, print a message
+    //  and skip that product (with the sample data it is always true).
+    // TODO(Elias): step 3. Create an OrderRepository and an Order "O1", and add the order to it.
     // TODO(Elias): step 4. Add several products to the order with different quantities.
     //  Print each item of order.getItems() with its getters, for example:
     //  item.getProductId() + " x" + item.getQuantity() + " = " + item.getTotal()
@@ -45,7 +46,8 @@ public class Main {
     //  a) Card whose last 4 digits are 0000 -> fails, order becomes PAYMENT_FAILED.
     //  b) Pay the SAME order again with a working card, e.g. "4111111111111111" -> PAID.
     //     (Retrying after PAYMENT_FAILED is allowed.)
-    //  c) Create a second order and pay it with new BankTransferPayment("JO12345678").
+    //  c) Create a second order "O2" with 1 x P3 (subtotal 55.50), add it to the repository,
+    //     and pay it with new BankTransferPayment("JO12345678").
     // TODO(Elias): step 8. Print every PaymentResult with printResult.
     // TODO(Elias): step 9. Look up a product with catalog.getProduct(id) and an order with
     //  repository.getOrder(id), and print them with their getters, for example

@@ -21,11 +21,12 @@ public class PaymentResult {
    * @param amount the amount that was attempted
    * @param method name of the payment method used
    * @param message a short explanation, such as "Card declined"
-   * @throws IllegalArgumentException if amount is null, or method or message is null or blank
+   * @throws IllegalArgumentException if amount is null or negative, or method or message is null or
+   *     blank
    */
   public PaymentResult(boolean success, BigDecimal amount, String method, String message) {
-    // TODO(Yazan): throw IllegalArgumentException if amount is null,
-    //  or if method or message is null or blank.
+    // TODO(Yazan): throw IllegalArgumentException if amount is null or negative
+    //  (amount.signum() < 0), or if method or message is null or blank. 0.00 is fine.
     this.success = success;
     this.amount = amount;
     this.method = method;
