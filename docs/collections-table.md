@@ -1,6 +1,7 @@
 # Collection usage table (D4)
 
-Owner: Sultan. Ask each person to fill or check their rows.
+Owner: Sultan. Khalid fills his 2 rows (the `TODO(Khalid)` cells) himself, on his branch.
+Sultan writes the rest and checks the whole table.
 
 | Collection | Class and field | What it stores | Why this collection | Main operations |
 | --- | --- | --- | --- | --- |

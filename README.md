@@ -25,7 +25,7 @@ teammate's method before they have written it. You only wait on them to **run** 
 | Who | Gets from | Gives to |
 | --- | --- | --- |
 | **Sultan** | Nobody. Start first. | Khalid: `Product` with `getId()` and `getPrice()`. Elias: `ProductCatalog`, `CategoryRegistry`. |
-| **Khalid** | Sultan: `Product`. Yazan: `DiscountStrategy` (already written, it's an interface). | Yazan: `Order.getFinalAmount()` and `setStatus(...)`. Elias: `Order`, `OrderRepository`. |
+| **Khalid** | Sultan: `Product`. Yazan: `DiscountStrategy` (already written, it's an interface). | Yazan: `Order.getFinalAmount()`, `getStatus()`, `setStatus(...)`. Elias: `Order`, `OrderRepository`. |
 | **Yazan** | Khalid: `Order.getFinalAmount()`, `getStatus()`, `setStatus(...)`. | Khalid: the two discounts. Elias: discounts, payments, `PaymentProcessor`. |
 | **Elias** | Everyone: `Main` uses every class. | Nobody needs his code (but he needs everyone's). His pull request is merged last. |
 
@@ -230,7 +230,7 @@ private void requireCreated() {
 | Interface | A list of methods a class promises to have, like `PaymentMethod`. |
 | Polymorphism | One call, different behaviour: `method.pay(amount)` works for a card or a transfer. |
 | Phase 2 | The next part of the course project, after this one (tests, a digital wallet). Not due now. |
-| The brief | The course's Project Description PDF (on the course page). It lists D1–D7 and the grading. |
+| The brief | The course's Project Description PDF (on the course page; every student can download it). It lists D1–D7 and the grading. |
 | List / Set / Map | Java collections. `List`: items in order (`ArrayList`). `Set`: no duplicates (`HashSet`). `Map`: finds a value by its key, like product id → product (`HashMap`). |
 | Exception, throw | `throw new IllegalArgumentException("message")` stops the method and reports an error. `@throws` in Javadoc says when that happens. |
 | enum | A fixed list of values, like `OrderStatus`: `CREATED`, `PAID`, `PAYMENT_FAILED`, `CANCELLED`. |
@@ -257,6 +257,9 @@ private void requireCreated() {
   price it got the first time.
 - An order has at most one discount; a new one replaces the old one, and
   `applyDiscount(null)` removes it. A discount never takes the total below 0.
+- Items and the discount can change only while the order is `CREATED` (not after
+  `PAYMENT_FAILED` either). Otherwise `addItem`, `updateQuantity`, `removeItem` and
+  `applyDiscount` (also with `null`) throw `IllegalStateException`.
 - `ProductCatalog` does not check categories. `Main` registers the categories first and checks
   `registry.exists(categoryId)` before adding a product. `getProductsByCategory` returns an
   empty list for an unknown category.
@@ -270,7 +273,9 @@ private void requireCreated() {
   or the method or message is null or blank. An amount of 0.00 is fine.
 - Methods that return a list or set return `List.copyOf(...)` / `Set.copyOf(...)`, never `null`.
 - Error messages say what was wrong and include the id, for example
-  `"Duplicate product id: P1"` or `"Unknown order id: O9"`.
+  `"Duplicate product id: P1"` or `"Unknown order id: O9"`. When the value itself is null or
+  blank there is no id to show, so name the field instead: `"Product id must not be blank"`,
+  `"Category must not be null"`. `removeProduct` uses the same message as `getProduct`.
 - Only `eops.app.Main` prints to the console. To print a product, order or item, `Main` uses
   the getters, for example `item.getProductId() + " x" + item.getQuantity() + " = " + item.getTotal()`.
 - Javadoc on every public class and method. Google Java Style.
@@ -284,7 +289,7 @@ always `String` (for example `"P1"`, `"C1"`, `"O1"`).
 ```java
 // eops.product (Sultan)
 class Product
-  Product(String id, String name, BigDecimal price, String categoryId)
+  Product(String id, String name, BigDecimal price, String categoryId)   // negative price throws
   String getId()
   String getName()
   BigDecimal getPrice()

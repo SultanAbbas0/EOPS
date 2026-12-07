@@ -24,9 +24,11 @@ public class PaymentProcessor {
   public PaymentResult process(Order order, PaymentMethod method) {
     // TODO(Yazan): throw IllegalArgumentException if order or method is null.
     // TODO(Yazan): throw IllegalStateException if order.getStatus() is PAID or CANCELLED.
+    //  Do this before calling pay(), so nothing is paid twice.
     // TODO(Yazan): result = method.pay(order.getFinalAmount()), also when it is 0.00.
     //  If result.isSuccess() set the order to OrderStatus.PAID, otherwise PAYMENT_FAILED.
     //  Return the result. Do not use instanceof.
+    //  Add "import eops.order.OrderStatus;" at the top when you use OrderStatus.
     throw new UnsupportedOperationException("TODO");
   }
 }

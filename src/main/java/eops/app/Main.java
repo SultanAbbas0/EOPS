@@ -43,16 +43,18 @@ public class Main {
     // TODO(Elias): step 7. Make one PaymentProcessor and always pay through it:
     //  processor.process(order, new CreditCardPayment("4111111111110000"))
     //  (do not call pay() yourself; process() also updates the order status).
+    //  Keep each result in a variable for step 8, e.g. PaymentResult r1 = processor.process(...).
     //  a) Card whose last 4 digits are 0000 -> fails, order becomes PAYMENT_FAILED.
     //  b) Pay the SAME order again with a working card, e.g. "4111111111111111" -> PAID.
     //     (Retrying after PAYMENT_FAILED is allowed.)
     //  c) Create a second order "O2" with 1 x P3 (subtotal 55.50), add it to the repository,
     //     and pay it with new BankTransferPayment("JO12345678").
-    // TODO(Elias): step 8. Print every PaymentResult with printResult.
+    // TODO(Elias): step 8. Print every PaymentResult with printResult: printResult(r1), and so on.
     // TODO(Elias): step 9. Look up a product with catalog.getProduct(id) and an order with
     //  repository.getOrder(id), and print them with their getters, for example
     //  product.getName() + " " + product.getPrice() and order.getId() + " " + order.getStatus().
-    // TODO(Elias): also show one rejected bad input, e.g. a negative price, by catching the
+    // TODO(Elias): also show one rejected bad input, e.g. new Product("P9", "Bad",
+    //  new BigDecimal("-1.00"), "C1") (Product's constructor rejects it), by catching the
     //  IllegalArgumentException and printing its message.
     // Tip: a step that uses a method nobody has written yet stops with
     //  UnsupportedOperationException("TODO"). Write all steps now, and put the ones that crash

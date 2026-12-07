@@ -26,7 +26,8 @@ public class PaymentResult {
    */
   public PaymentResult(boolean success, BigDecimal amount, String method, String message) {
     // TODO(Yazan): throw IllegalArgumentException if amount is null or negative
-    //  (amount.signum() < 0), or if method or message is null or blank. 0.00 is fine.
+    //  (amount.compareTo(BigDecimal.ZERO) < 0), or if method or message is null or blank.
+    //  0.00 is fine.
     this.success = success;
     this.amount = amount;
     this.method = method;

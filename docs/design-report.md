@@ -42,7 +42,7 @@ IllegalArgumentException for bad input and IllegalStateException for a wrong ord
 
 See [collections-table.md](collections-table.md) (D4).
 
-<!-- TODO(Sultan): paste the final table here, or keep the link. -->
+<!-- TODO(Sultan): paste the final table here too (the PDF must contain it). -->
 
 ## 7. Decisions on tricky cases
 

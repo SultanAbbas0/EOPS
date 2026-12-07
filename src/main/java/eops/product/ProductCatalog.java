@@ -71,7 +71,7 @@ public class ProductCatalog {
    */
   public void removeProduct(String id) {
     // TODO(Sultan): throw IllegalArgumentException if the id is not in the map,
-    //  otherwise remove it.
+    //  with the same message as getProduct ("Unknown product id: " + id); otherwise remove it.
   }
 
   /**
