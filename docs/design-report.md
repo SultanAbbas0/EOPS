@@ -46,5 +46,6 @@ See [collections-table.md](collections-table.md) (D4).
 
 ## 7. Decisions on tricky cases
 
-<!-- TODO(Elias): copy the team's decisions from the "Names & rules" tab of the team page
-(rounding, exceptions, status changes, discounts replace and are capped, 0000 fails, ...). -->
+<!-- TODO(Elias): copy the team's decisions from the README section "Team rules for the code"
+(rounding, exceptions, status changes, discounts replace and are capped, 0000 fails, ...)
+and write one sentence on why we chose each. -->

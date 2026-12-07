@@ -14,7 +14,23 @@ Team: **Sultan, Khalid, Yazan, Elias**
 | `eops.app` | `Main` (the demo, the only class that prints) | Elias |
 
 All 17 files already exist with the agreed names. Your job is to replace every
-`// TODO(<your name>)` in your files with working code.
+`// TODO(<your name>)` in your files with working code. The exact names of every class and
+method are in [The names we use](#the-names-we-use) below.
+
+### Who needs what from whom
+
+Everyone can write their code **now**: all 17 files compile together, so you can call a
+teammate's method before they have written it. You only wait on them to **run** that part.
+
+| Who | Gets from | Gives to |
+| --- | --- | --- |
+| **Sultan** | Nobody. Start first. | Khalid: `Product` with `getId()` and `getPrice()`. Elias: `ProductCatalog`, `CategoryRegistry`. |
+| **Khalid** | Sultan: `Product`. Yazan: `DiscountStrategy` (already written, it's an interface). | Yazan: `Order.getFinalAmount()` and `setStatus(...)`. Elias: `Order`, `OrderRepository`. |
+| **Yazan** | Khalid: `Order.getFinalAmount()`, `getStatus()`, `setStatus(...)`. | Khalid: the two discounts. Elias: discounts, payments, `PaymentProcessor`. |
+| **Elias** | Everyone: `Main` uses every class. | Nobody waits on him. His pull request is merged last. |
+
+Tip for Khalid: to test discounts before Yazan's are merged, use a made-up one that always takes
+10 off: `order.applyDiscount(subtotal -> new BigDecimal("10.00"));`
 
 ## Deadlines (Phase 1)
 
@@ -99,8 +115,8 @@ git pull origin main
 ### Your checklist
 
 Your checklist is **your issue on GitHub** (the **Issues** tab, the one with your name).
-Tick its boxes as you finish. That is what the whole team sees. Ticks on the team web page are
-only a private reminder saved in your own browser.
+Tick its boxes as you finish. That is what the whole team sees. (If you also use Sultan's team
+plan web page, its ticks are only a private reminder saved in your own browser.)
 
 Rules GitHub enforces:
 
@@ -226,6 +242,109 @@ private void requireCreated() {
 - Methods that return a list or set return `List.copyOf(...)` / `Set.copyOf(...)`, never `null`.
 - Only `eops.app.Main` prints to the console.
 - Javadoc on every public class and method. Google Java Style.
+
+## The names we use
+
+Every class and method in Phase 1. Use these exact names so the four parts fit together. Do not
+change a name on your own: ask in the group chat first. Money is always `BigDecimal`, ids are
+always `String` (for example `"P1"`, `"C1"`, `"O1"`).
+
+```java
+// eops.product (Sultan)
+class Product
+  Product(String id, String name, BigDecimal price, String categoryId)
+  String getId()
+  String getName()
+  BigDecimal getPrice()
+  String getCategoryId()
+  void setPrice(BigDecimal price)
+
+class Category
+  Category(String id, String name)
+  String getId()
+  String getName()
+
+class ProductCatalog
+  void addProduct(Product product)
+  Product getProduct(String id)                        // throws if the id is unknown
+  List<Product> getAllProducts()
+  void updatePrice(String id, BigDecimal newPrice)
+  void removeProduct(String id)
+  List<Product> getProductsByCategory(String categoryId)
+
+class CategoryRegistry
+  void registerCategory(Category category)
+  boolean exists(String categoryId)
+  Set<String> getCategoryIds()
+
+// eops.order (Khalid)
+enum OrderStatus { CREATED, PAID, PAYMENT_FAILED, CANCELLED }
+
+class OrderItem
+  OrderItem(String productId, int quantity, BigDecimal unitPrice)
+  String getProductId()
+  int getQuantity()
+  BigDecimal getUnitPrice()
+  void setQuantity(int quantity)
+  BigDecimal getTotal()                                // unit price x quantity
+
+class Order
+  Order(String id)                                     // starts as CREATED, no items
+  String getId()
+  void addItem(Product product, int quantity)
+  void updateQuantity(String productId, int quantity)
+  void removeItem(String productId)
+  List<OrderItem> getItems()
+  BigDecimal getSubtotal()                             // before discount
+  void applyDiscount(DiscountStrategy discount)        // replaces any earlier discount
+  BigDecimal getFinalAmount()                          // after discount, never below 0
+  OrderStatus getStatus()
+  void setStatus(OrderStatus status)
+  LocalDateTime getCreatedAt()
+
+class OrderRepository
+  void addOrder(Order order)
+  Order getOrder(String id)                            // throws if the id is unknown
+  List<Order> getAllOrders()
+
+// eops.discount (Yazan)
+interface DiscountStrategy
+  BigDecimal calculateDiscount(BigDecimal subtotal)    // how much to take off
+
+class PercentageDiscount implements DiscountStrategy
+  PercentageDiscount(BigDecimal percent)               // 0 to 100
+
+class FixedAmountDiscount implements DiscountStrategy
+  FixedAmountDiscount(BigDecimal amount)               // never more than the subtotal
+
+// eops.payment (Yazan)
+interface PaymentMethod
+  PaymentResult pay(BigDecimal amount)                 // never throws for a declined payment
+  String getMethodName()                               // "Credit card" or "Bank transfer"
+
+class PaymentResult
+  PaymentResult(boolean success, BigDecimal amount, String method, String message)
+  boolean isSuccess()
+  BigDecimal getAmount()
+  String getMethod()
+  String getMessage()
+
+class CreditCardPayment implements PaymentMethod
+  CreditCardPayment(String cardNumber)                 // last 4 digits 0000 = declined
+
+class BankTransferPayment implements PaymentMethod
+  BankTransferPayment(String accountNumber)            // last 4 digits 0000 = rejected
+
+class PaymentProcessor
+  PaymentResult process(Order order, PaymentMethod method)
+      // throws IllegalStateException if the order is already PAID or CANCELLED;
+      // otherwise pays order.getFinalAmount() and sets the order to PAID or PAYMENT_FAILED
+
+// eops.app (Elias)
+class Main
+  static void main(String[] args)
+  private static void printResult(PaymentResult result)
+```
 
 ## Project layout
 

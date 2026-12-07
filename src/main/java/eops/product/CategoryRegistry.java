@@ -22,7 +22,8 @@ public class CategoryRegistry {
   public void registerCategory(Category category) {
     // TODO(Sultan): throw IllegalArgumentException if category is null.
     // TODO(Sultan): categoryIds.add(...) returns false when the id is already there.
-    //  In that case throw IllegalArgumentException("Duplicate category id: " + id).
+    //  In that case throw
+    //  new IllegalArgumentException("Duplicate category id: " + category.getId()).
   }
 
   /**

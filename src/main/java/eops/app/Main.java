@@ -19,6 +19,16 @@ public class Main {
   public static void main(String[] args) {
     System.out.println("EOPS Phase 1 demo");
 
+    // Sample data you can use (any values work, these keep the numbers easy to check):
+    //  Categories: new Category("C1", "Books"), new Category("C2", "Electronics")
+    //  Products:   new Product("P1", "Java Book", new BigDecimal("30.00"), "C1")
+    //              new Product("P2", "Notebook", new BigDecimal("40.00"), "C1")
+    //              new Product("P3", "Headphones", new BigDecimal("55.50"), "C2")
+    //  Order "O1": 2 x P1 + 1 x P2 -> subtotal 100.00
+    //  Discounts:  new PercentageDiscount(new BigDecimal("10")) -> final 90.00
+    //              new FixedAmountDiscount(new BigDecimal("15.00")) -> final 85.00
+    //  Method names of every class: README section "The names we use".
+
     // TODO(Elias): step 1. Create a CategoryRegistry and register at least 2 categories.
     // TODO(Elias): step 2. Create a ProductCatalog and add at least 3 products. Check
     //  registry.exists(categoryId) before adding each product.
@@ -42,7 +52,9 @@ public class Main {
     //  IllegalArgumentException and printing its message.
     // Tip: a step that uses a method nobody has written yet stops with
     //  UnsupportedOperationException("TODO"). Write all steps now, and put the ones that crash
-    //  in comments (/* ... */) until that teammate's code is merged into main.
+    //  in comments (/* ... */) until that teammate's code is merged into main. Get it with
+    //  git pull origin main. By Tue 8 Dec everything is merged, so the final demo has no step
+    //  left in comments.
     // Tip: when a class name is red, click it and press Alt+Enter (IntelliJ) or Ctrl+.
     //  (VS Code / Codespaces) to add the import.
   }
@@ -53,6 +65,8 @@ public class Main {
    * @param result the result to print
    */
   private static void printResult(PaymentResult result) {
-    // TODO(Elias): print the method, amount, success or failure, and message.
+    // TODO(Elias): print the method, amount, success or failure, and message on one line,
+    //  for example: "Credit card | 100.00 | FAILED | Card declined".
+    //  Use result.getMethod(), getAmount(), isSuccess() and getMessage().
   }
 }
