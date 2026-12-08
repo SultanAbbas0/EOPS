@@ -35,10 +35,13 @@ Every order starts with the `CREATED` status. Through `setStatus()`, an order ca
 
 For storing orders, we used a `HashMap` in `OrderRepository`, with the order ID as the key. The `addOrder()` method checks for duplicate IDs, while `getOrder()` retrieves a specific order by its ID. Finally, both `getAllOrders()` and `getItems()` use `List.copyOf()` to prevent direct modification of the returned lists.
 
+## 4. Discounts, payments and polymorphism (eops.discount, eops.payment)
+
 <!-- TODO(Yazan): about 1 page. DiscountStrategy and PaymentMethod interfaces,
 how Order and PaymentProcessor only use the interface (no instanceof),
 why a failed payment returns success = false instead of throwing,
 and how a DigitalWalletPayment could be added in Phase 2 without changing PaymentProcessor. -->
+
 
 ## 5. Encapsulation and validation
 
