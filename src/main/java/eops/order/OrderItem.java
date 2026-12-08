@@ -1,6 +1,7 @@
 package eops.order;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 /**
  * One product line in an order: which product, how many, and the price per unit.
@@ -26,10 +27,22 @@ public class OrderItem {
    */
   public OrderItem(String productId, int quantity, BigDecimal unitPrice) {
     // TODO(Khalid): throw IllegalArgumentException if productId is null or blank,
-    //  quantity is 0 or less, or unitPrice is null or negative.
+    // quantity is 0 or less, or unitPrice is null or negative.
+    if (productId == null || productId.isBlank()) {
+      throw new IllegalArgumentException("Order Item productId cant be blank!");
+    }
+
+    if (quantity <= 0) {
+      throw new IllegalArgumentException("Invalid quantity for product " + productId + "!");
+    }
+
+    if (unitPrice == null || unitPrice.compareTo(BigDecimal.ZERO) < 0) {
+      throw new IllegalArgumentException("Invalid quantity!");
+    }
+
     this.productId = productId;
     this.quantity = quantity;
-    this.unitPrice = unitPrice;
+    this.unitPrice = unitPrice.setScale(2, RoundingMode.HALF_UP);
   }
 
   /** Returns the product id. */
@@ -54,7 +67,12 @@ public class OrderItem {
    * @throws IllegalArgumentException if quantity is 0 or less
    */
   public void setQuantity(int quantity) {
-    // TODO(Khalid): throw IllegalArgumentException if quantity is 0 or less, otherwise store it.
+    // TODO(Khalid): throw IllegalArgumentException if quantity is 0 or less,
+    // otherwise store it.
+    if (quantity <= 0) {
+      throw new IllegalArgumentException("Invalid quantity for product " + productId + "!");
+    }
+    this.quantity = quantity;
   }
 
   /**
@@ -64,7 +82,7 @@ public class OrderItem {
    */
   public BigDecimal getTotal() {
     // TODO(Khalid): return unitPrice.multiply(BigDecimal.valueOf(quantity))
-    //  rounded with setScale(2, RoundingMode.HALF_UP).
-    throw new UnsupportedOperationException("TODO");
+    // rounded with setScale(2, RoundingMode.HALF_UP).
+    return unitPrice.multiply(BigDecimal.valueOf(quantity)).setScale(2, RoundingMode.HALF_UP);
   }
 }
