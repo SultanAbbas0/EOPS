@@ -7,8 +7,8 @@ Sultan writes the rest and checks the whole table.
 | --- | --- | --- | --- | --- |
 | `Map<String, Product>` (`HashMap`) | `ProductCatalog.products` | Products by product id | <!-- TODO(Sultan) --> | put, get, containsKey, remove, values |
 | `Set<String>` (`HashSet`) | `CategoryRegistry.categoryIds` | Registered category ids | <!-- TODO(Sultan) --> | add, contains |
-| `List<OrderItem>` (`ArrayList`) | `Order.items` | The lines of one order, in order added | <!-- TODO(Khalid) --> | add, remove, loop |
-| `Map<String, Order>` (`HashMap`) | `OrderRepository.orders` | Orders by order id | <!-- TODO(Khalid) --> | put, get, containsKey, values |
+| `List<OrderItem>` (`ArrayList`) | `Order.items` | The lines of one order, in order added | We chose ArrayList because the number of items in an order can change. It keeps items in the order they were added and makes it easy to add, remove, and go through them. | add, remove, loop |
+| `Map<String, Order>` (`HashMap`) | `OrderRepository.orders` | Orders by order id | Since every order has a unique ID, we used a HashMap to store orders by their IDs. This makes finding an order and checking for duplicates easier without having to search through every order. | put, get, containsKey, values |
 
 ## Why not another collection?
 
