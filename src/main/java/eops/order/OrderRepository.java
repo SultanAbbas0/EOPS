@@ -49,7 +49,7 @@ public class OrderRepository {
     Order order = orders.get(id);
 
     if (order == null) {
-      throw new IllegalArgumentException("Uknown Order id : " + id);
+      throw new IllegalArgumentException("Unknown Order id : " + id);
     }
 
     return order;

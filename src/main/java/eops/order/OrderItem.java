@@ -37,7 +37,7 @@ public class OrderItem {
     }
 
     if (unitPrice == null || unitPrice.compareTo(BigDecimal.ZERO) < 0) {
-      throw new IllegalArgumentException("Invalid quantity!");
+      throw new IllegalArgumentException("Invalid price for Product " + productId + "!");
     }
 
     this.productId = productId;

@@ -231,7 +231,7 @@ public class Order {
   private void requiredCreated() {
     if (status != OrderStatus.CREATED) {
       throw new IllegalStateException(
-          "Order ID : " + id + " is now required and can no longer be changed!");
+          "Order ID : " + id + " is now required and can only be changed in CREATED status!");
     }
   }
 }
