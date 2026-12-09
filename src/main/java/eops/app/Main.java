@@ -15,9 +15,18 @@ import eops.product.CategoryRegistry;
 import eops.product.Product;
 import eops.product.ProductCatalog;
 import java.math.BigDecimal;
-
+/**
+ * Runs the Phase 1 demonstration in the console.
+ * Connects products, orders, discounts and payments.
+ *
+ * Owner: Elias.
+ */
 public class Main {
-
+/**
+ * Runs the EOPS Phase 1 demo.
+ *
+ * @param args command-line arguments, not used
+ */
   public static void main(String[] args) {
 
     System.out.println("EOPS Phase 1 demo");
