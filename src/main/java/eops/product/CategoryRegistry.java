@@ -20,10 +20,12 @@ public class CategoryRegistry {
    * @throws IllegalArgumentException if category is null or its id is already registered
    */
   public void registerCategory(Category category) {
-    // TODO(Sultan): throw IllegalArgumentException if category is null.
-    // TODO(Sultan): categoryIds.add(...) returns false when the id is already there.
-    //  In that case throw
-    //  new IllegalArgumentException("Duplicate category id: " + category.getId()).
+    if (category == null) {
+      throw new IllegalArgumentException("Category must not be null");
+    }
+    if (!categoryIds.add(category.getId())) {
+      throw new IllegalArgumentException("Duplicate category id: " + category.getId());
+    }
   }
 
   /**
@@ -33,8 +35,7 @@ public class CategoryRegistry {
    * @return true if it is registered
    */
   public boolean exists(String categoryId) {
-    // TODO(Sultan): return whether categoryIds contains categoryId.
-    throw new UnsupportedOperationException("TODO");
+    return categoryIds.contains(categoryId);
   }
 
   /**
@@ -43,7 +44,6 @@ public class CategoryRegistry {
    * @return a read-only set of ids; empty if none are registered
    */
   public Set<String> getCategoryIds() {
-    // TODO(Sultan): return Set.copyOf(categoryIds). Never return the field itself.
-    throw new UnsupportedOperationException("TODO");
+    return Set.copyOf(categoryIds);
   }
 }

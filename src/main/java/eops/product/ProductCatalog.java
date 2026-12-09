@@ -1,6 +1,7 @@
 package eops.product;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -23,10 +24,13 @@ public class ProductCatalog {
    * @throws IllegalArgumentException if product is null or a product with the same id exists
    */
   public void addProduct(Product product) {
-    // TODO(Sultan): throw IllegalArgumentException("Product must not be null") if product is null.
-    // TODO(Sultan): throw IllegalArgumentException if products already contains its id
-    //  (products.containsKey(...)), message: "Duplicate product id: " + product.getId().
-    //  Otherwise put it in the map.
+    if (product == null) {
+      throw new IllegalArgumentException("Product must not be null");
+    }
+    if (products.containsKey(product.getId())) {
+      throw new IllegalArgumentException("Duplicate product id: " + product.getId());
+    }
+    products.put(product.getId(), product);
   }
 
   /**
@@ -37,9 +41,11 @@ public class ProductCatalog {
    * @throws IllegalArgumentException if no product has that id
    */
   public Product getProduct(String id) {
-    // TODO(Sultan): return products.get(id), but if that is null throw
-    //  new IllegalArgumentException("Unknown product id: " + id).
-    throw new UnsupportedOperationException("TODO");
+    Product product = products.get(id);
+    if (product == null) {
+      throw new IllegalArgumentException("Unknown product id: " + id);
+    }
+    return product;
   }
 
   /**
@@ -48,8 +54,7 @@ public class ProductCatalog {
    * @return a read-only list of all products; empty if there are none
    */
   public List<Product> getAllProducts() {
-    // TODO(Sultan): return List.copyOf(products.values()). Never return null.
-    throw new UnsupportedOperationException("TODO");
+    return List.copyOf(products.values());
   }
 
   /**
@@ -60,7 +65,7 @@ public class ProductCatalog {
    * @throws IllegalArgumentException if no product has that id, or the price is invalid
    */
   public void updatePrice(String id, BigDecimal newPrice) {
-    // TODO(Sultan): find the product with getProduct(id), then call setPrice(newPrice) on it.
+    getProduct(id).setPrice(newPrice);
   }
 
   /**
@@ -70,8 +75,10 @@ public class ProductCatalog {
    * @throws IllegalArgumentException if no product has that id
    */
   public void removeProduct(String id) {
-    // TODO(Sultan): throw IllegalArgumentException if the id is not in the map,
-    //  with the same message as getProduct ("Unknown product id: " + id); otherwise remove it.
+    if (!products.containsKey(id)) {
+      throw new IllegalArgumentException("Unknown product id: " + id);
+    }
+    products.remove(id);
   }
 
   /**
@@ -82,8 +89,12 @@ public class ProductCatalog {
    *     category is unknown
    */
   public List<Product> getProductsByCategory(String categoryId) {
-    // TODO(Sultan): loop over products.values(), keep the ones whose getCategoryId() equals
-    //  categoryId, and return them as List.copyOf(...). Never return null.
-    throw new UnsupportedOperationException("TODO");
+    List<Product> result = new ArrayList<>();
+    for (Product product : products.values()) {
+      if (product.getCategoryId().equals(categoryId)) {
+        result.add(product);
+      }
+    }
+    return List.copyOf(result);
   }
 }
