@@ -8,10 +8,19 @@ layout, then **File → Download → PDF**.)
 Team: Sultan, Khalid, Yazan, Elias.
 
 ## 1. Overview and architecture
+The Extensible Order Processing System (EOPS) is a Java console application that manages products, categories, orders, discounts, and simulated payments.
 
-<!-- TODO(Elias): about half a page. What EOPS does, the 5 packages
-(eops.product, eops.order, eops.discount, eops.payment, eops.app) and what each one is for.
-Say that only eops.app prints, and that the other packages hold the logic. -->
+The system is divided into five packages:
+
+- eops.product: Manages products and categories.
+- eops.order: Manages orders, order items, and order status.
+- eops.discount: Handles different types of discounts.
+- eops.payment: Handles payment methods and payment results.
+- eops.app: Connects all parts of the system and displays the results.
+
+Each package has its own responsibility. The Main class connects the different components and demonstrates how the system works. It is also the only class that prints to the console.
+
+This design makes the system easier to maintain and extend in the future.
 
 ## 2. Products and categories (eops.product)
 
@@ -21,9 +30,15 @@ why ProductCatalog uses a Map and CategoryRegistry uses a Set. -->
 
 ## 3. Orders (eops.order)
 
-<!-- TODO(Khalid): about half a page. Order, OrderItem, OrderStatus, OrderRepository.
-How items are added (same product adds quantity), why the unit price is saved in OrderItem,
-how subtotal and final amount are worked out, the allowed status changes. -->
+The `eops.order` package consists of `Order`, `OrderItem`, `OrderStatus`, and `OrderRepository`. Together, they handle the creation and management of orders throughout the system.
+
+When a product is added using `addItem()`, we first check whether it already exists in the order. If it does, we increase its quantity instead of creating another item. Each `OrderItem` stores the original unit price so that any later price changes in the product catalog do not affect existing orders. We can also change quantities using `updateQuantity()` or remove products using `removeItem()`.
+
+The `getTotal()` method calculates the total price of an individual item by multiplying its unit price by its quantity. The `getSubtotal()` method then adds up these amounts. Discounts are assigned using `applyDiscount()`, and `getFinalAmount()` calculates the final amount after subtracting the discount, making sure it never goes below zero. We used `BigDecimal` with `HALF_UP` rounding to keep monetary values at two decimal places.
+
+Every order starts with the `CREATED` status. Through `setStatus()`, an order can move from `CREATED` to `PAID`, `PAYMENT_FAILED`, or `CANCELLED`. If a payment fails, the order can become `PAID`, remain `PAYMENT_FAILED` after another failed attempt, or become `CANCELLED`. Once an order is paid or cancelled, its status cannot be changed. We also added a private helper method, `requiredCreated()`, to make sure that items and discounts can only be modified while the order is in the `CREATED` state.
+
+For storing orders, we used a `HashMap` in `OrderRepository`, with the order ID as the key. The `addOrder()` method checks for duplicate IDs, while `getOrder()` retrieves a specific order by its ID. Finally, both `getAllOrders()` and `getItems()` use `List.copyOf()` to prevent direct modification of the returned lists.
 
 ## 4. Discounts, payments and polymorphism (eops.discount, eops.payment)
 
@@ -101,11 +116,21 @@ open for new payment methods but closed for changes to the code that already wor
 Open/Closed Principle). The same holds for discounts: a new rule such as "buy 2, get 1 free" would
 be one more class that implements `DiscountStrategy`, and `Order` would not change.
 
-## 5. Encapsulation and validation
 
-<!-- TODO(Elias): about half a page. Private fields, getters, final fields,
-returning List.copyOf / Set.copyOf instead of the real collection,
-IllegalArgumentException for bad input and IllegalStateException for a wrong order state. -->
+## 5. Encapsulation and validation
+Encapsulation is used to protect the internal data of the system. Fields are kept private and accessed through getters and controlled setters.
+
+Validation is used to prevent incorrect data and operations. For example:
+
+- Product prices cannot be negative or null.
+- IDs cannot be empty.
+- Duplicate IDs in repositories and catalogs are rejected.
+- Order item quantities must be greater than zero.
+- Order items and discounts can only be modified when the order status is CREATED.
+
+IllegalArgumentException is used for invalid input, while IllegalStateException is used for operations that are not allowed in the current state.
+
+Collections are returned as read-only copies to protect the internal collections from direct modification.
 
 ## 6. Use of collections
 
@@ -114,7 +139,16 @@ See [collections-table.md](collections-table.md) (D4).
 <!-- TODO(Sultan): paste the final table here too (the PDF must contain it). -->
 
 ## 7. Decisions on tricky cases
+Some decisions were made to handle special cases in the system:
 
-<!-- TODO(Elias): copy the team's decisions from the README section "Team rules for the code"
-(rounding, exceptions, status changes, discounts replace and are capped, 0000 fails, ...)
-and write one sentence on why we chose each. -->
+- When the same product is added to an order again, its quantity is increased.
+- When a product price changes, existing order items keep their original unit price.
+- Applying a new discount replaces the previous discount.
+- Applying a null discount removes the current discount.
+- The final order amount cannot be negative.
+- If a payment fails, the customer can try again.
+- Paid or cancelled orders cannot be paid again.
+- Products with unknown categories are not added to the catalog by Main.
+- BigDecimal is used for money calculations with two decimal places and HALF_UP rounding.
+
+These decisions help prevent errors and make the system more consistent.
