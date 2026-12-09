@@ -24,9 +24,13 @@ This design makes the system easier to maintain and extend in the future.
 
 ## 2. Products and categories (eops.product)
 
-<!-- TODO(Sultan): about half a page. Product, Category, ProductCatalog, CategoryRegistry.
-How products are stored and found by id, how prices are validated and rounded,
-why ProductCatalog uses a Map and CategoryRegistry uses a Set. -->
+**The four classes.** The `eops.product` package holds the shop's products and their categories. `Product` is one item the shop sells: it has an id, a name, a price and the id of the category it belongs to. `Category` is a group of products, such as "Books" or "Electronics", with an id and a name. `ProductCatalog` stores every product and finds one by its id, and `CategoryRegistry` keeps the ids of all registered categories, so the program can check that a category exists before a product is added to it. A product stores only its category's id, not the `Category` object itself, so the two classes stay independent of each other.
+
+**Validation.** Every object checks its input when it is created, so an invalid product or category can never exist. The `Product` constructor throws an `IllegalArgumentException` if the id, name or category id is null or blank, or if the price is null or negative (a price of zero is allowed). `Category` rejects a null or blank id or name in the same way. `setPrice` repeats the price check, so a product cannot get a bad price later either. The two storage classes check their input too: `ProductCatalog` rejects a null product, a duplicate product id, and an unknown id in `getProduct`, `updatePrice` and `removeProduct`, while `CategoryRegistry` rejects a null category and a duplicate category id.
+
+**Prices.** Prices are stored as `BigDecimal` rather than `double`, because a `double` cannot hold amounts like 0.10 exactly and small errors would build up in totals. Every price is rounded to two decimals with `RoundingMode.HALF_UP`, both in the constructor and in `setPrice`, so `getPrice()` always returns a value such as 10.01 (an input of 10.005 is rounded up). `ProductCatalog.updatePrice` simply finds the product with `getProduct` and calls `setPrice`, so it reuses both the "unknown id" check and the price check instead of repeating them. Changing a product's price does not change orders that already contain it, because each `OrderItem` saves the unit price at the moment the product was added (see section 3).
+
+**Collections.** `ProductCatalog` keeps its products in a `Map<String, Product>` (a `HashMap`) with the product id as the key. Finding a product by id is then a direct lookup instead of a search through a list, and `containsKey` makes it easy to reject a duplicate id before `put` would silently replace the old product. `CategoryRegistry` only needs to know which category ids exist, so it uses a `Set<String>` (a `HashSet`): a set never holds the same value twice, and `add` returns `false` when the id is already there, which is exactly the duplicate check it needs. Neither class ever hands out its own collection: `getAllProducts`, `getProductsByCategory` and `getCategoryIds` return read-only copies made with `List.copyOf` and `Set.copyOf`, so code outside the class cannot add or remove items and skip the checks above. Section 6 compares these choices with the other collections in the project.
 
 ## 3. Orders (eops.order)
 
