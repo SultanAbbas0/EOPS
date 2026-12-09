@@ -2,6 +2,8 @@
 
 Team: Sultan, Khalid, Yazan, Elias.
 
+Repository (source code, UML diagram, demo output): <https://github.com/SultanAbbas0/EOPS>
+
 ## 1. Overview and architecture
 The Extensible Order Processing System (EOPS) is a Java console application that manages products, categories, orders, discounts, and simulated payments.
 
