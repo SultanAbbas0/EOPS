@@ -1,7 +1,6 @@
 # Collection usage table (D4)
 
-Owner: Sultan. Khalid fills his 2 rows (the `TODO(Khalid)` cells) himself, on his branch.
-Sultan writes the rest and checks the whole table.
+The four collections used in EOPS Phase 1, what each stores and why we chose it.
 
 | Collection | Class and field | What it stores | Why this collection | Main operations |
 | --- | --- | --- | --- | --- |
@@ -12,8 +11,7 @@ Sultan writes the rest and checks the whole table.
 
 ## Why not another collection?
 
-The brief (the course's Project Description PDF) asks for 2 short answers explaining why we
-picked one collection instead of another. Answer the 2 questions below in 2–3 sentences each.
+Two short answers on why we picked one collection instead of another.
 
 1. **Why a `Map` and not a `List` for the product catalog?**
    With a `List`, finding a product by its id would mean looping through every product until
