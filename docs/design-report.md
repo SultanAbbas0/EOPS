@@ -21,9 +21,15 @@ why ProductCatalog uses a Map and CategoryRegistry uses a Set. -->
 
 ## 3. Orders (eops.order)
 
-<!-- TODO(Khalid): about half a page. Order, OrderItem, OrderStatus, OrderRepository.
-How items are added (same product adds quantity), why the unit price is saved in OrderItem,
-how subtotal and final amount are worked out, the allowed status changes. -->
+The `eops.order` package consists of `Order`, `OrderItem`, `OrderStatus`, and `OrderRepository`. Together, they handle the creation and management of orders throughout the system.
+
+When a product is added using `addItem()`, we first check whether it already exists in the order. If it does, we increase its quantity instead of creating another item. Each `OrderItem` stores the original unit price so that any later price changes in the product catalog do not affect existing orders. We can also change quantities using `updateQuantity()` or remove products using `removeItem()`.
+
+The `getTotal()` method calculates the total price of an individual item by multiplying its unit price by its quantity. The `getSubtotal()` method then adds up these amounts. Discounts are assigned using `applyDiscount()`, and `getFinalAmount()` calculates the final amount after subtracting the discount, making sure it never goes below zero. We used `BigDecimal` with `HALF_UP` rounding to keep monetary values at two decimal places.
+
+Every order starts with the `CREATED` status. Through `setStatus()`, an order can move from `CREATED` to `PAID`, `PAYMENT_FAILED`, or `CANCELLED`. If a payment fails, the order can become `PAID`, remain `PAYMENT_FAILED` after another failed attempt, or become `CANCELLED`. Once an order is paid or cancelled, its status cannot be changed. We also added a private helper method, `requiredCreated()`, to make sure that items and discounts can only be modified while the order is in the `CREATED` state.
+
+For storing orders, we used a `HashMap` in `OrderRepository`, with the order ID as the key. The `addOrder()` method checks for duplicate IDs, while `getOrder()` retrieves a specific order by its ID. Finally, both `getAllOrders()` and `getItems()` use `List.copyOf()` to prevent direct modification of the returned lists.
 
 ## 4. Discounts, payments and polymorphism (eops.discount, eops.payment)
 
@@ -100,6 +106,7 @@ public class DigitalWalletPayment implements PaymentMethod {
 open for new payment methods but closed for changes to the code that already works (the
 Open/Closed Principle). The same holds for discounts: a new rule such as "buy 2, get 1 free" would
 be one more class that implements `DiscountStrategy`, and `Order` would not change.
+
 
 ## 5. Encapsulation and validation
 
