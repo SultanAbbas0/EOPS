@@ -1,4 +1,3 @@
-
 package eops.app;
 
 import eops.discount.FixedAmountDiscount;
@@ -15,18 +14,18 @@ import eops.product.CategoryRegistry;
 import eops.product.Product;
 import eops.product.ProductCatalog;
 import java.math.BigDecimal;
+
 /**
- * Runs the Phase 1 demonstration in the console.
- * Connects products, orders, discounts and payments.
+ * Runs the Phase 1 demonstration in the console. Connects products, orders, discounts and payments.
  *
- * Owner: Elias.
+ * <p>Owner: Elias.
  */
 public class Main {
-/**
- * Runs the EOPS Phase 1 demo.
- *
- * @param args command-line arguments, not used
- */
+  /**
+   * Runs the EOPS Phase 1 demo.
+   *
+   * @param args command-line arguments, not used
+   */
   public static void main(String[] args) {
 
     System.out.println("EOPS Phase 1 demo");
@@ -64,8 +63,7 @@ public class Main {
     System.out.println("\nOrder O1:");
 
     for (OrderItem item : order.getItems()) {
-      System.out.println(
-          item.getProductId() + " x" + item.getQuantity() + " = " + item.getTotal());
+      System.out.println(item.getProductId() + " x" + item.getQuantity() + " = " + item.getTotal());
     }
 
     System.out.println("Subtotal: " + order.getSubtotal());
@@ -80,13 +78,11 @@ public class Main {
 
     PaymentProcessor processor = new PaymentProcessor();
 
-    PaymentResult r1 =
-        processor.process(order, new CreditCardPayment("4111111111110000"));
+    PaymentResult r1 = processor.process(order, new CreditCardPayment("4111111111110000"));
 
     System.out.println("\nStatus after failed payment: " + order.getStatus());
 
-    PaymentResult r2 =
-        processor.process(order, new CreditCardPayment("4111111111111111"));
+    PaymentResult r2 = processor.process(order, new CreditCardPayment("4111111111111111"));
 
     System.out.println("Status after successful payment: " + order.getStatus());
 
@@ -95,8 +91,7 @@ public class Main {
     order2.addItem(p3, 1);
     repository.addOrder(order2);
 
-    PaymentResult r3 =
-        processor.process(order2, new BankTransferPayment("JO12345678"));
+    PaymentResult r3 = processor.process(order2, new BankTransferPayment("JO12345678"));
 
     System.out.println("\nPayment results:");
 
@@ -144,4 +139,3 @@ public class Main {
             + result.getMessage());
   }
 }
-
