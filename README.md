@@ -492,18 +492,20 @@ EOPS/
 
 The repository skeleton (folders, build files, and the starter classes with their `TODO`
 comments) was generated with the help of Claude (Anthropic). The class names and rules were
-agreed by the team.
+agreed by the team. Claude was also used at the end to check the merged work: formatting the
+code in Google Java Style, checking the UML diagram against the code and tidying its layout,
+running the final Javadoc and style checks, saving the demo output, and turning the design
+report into a PDF.
 
 How each of us used AI tools while writing our classes and documents:
 
-- **Sultan:** I used Claude (Anthropic) to guide me step by step through writing the
-  `eops.product` classes and to test them. As the person merging everyone's work, I also used it
-  to format the code in Google Java Style (including `Main.java`), to check the UML diagram
-  against the code and then fix its layout and export the picture again, to remove leftover
-  `TODO` comments from the `eops.order` classes, to save the demo output (D6) and run the final
-  Javadoc and style check (D7), and to get feedback on my design report section.
+- **Sultan:** I used Claude (Anthropic) to guide me step by step through writing and testing
+  the `eops.product` classes, and to draft my design report section and collection table
+  answers, which I reviewed and approved before adding them.
 - **Khalid:** I used ChatGPT to assist with debugging the Order package, providing an initial
   UML Class Diagram template, and improving code quality.
-
-<!-- TODO(Elias): ask Yazan and Elias how they used AI tools while writing their classes and
-documents, and add one honest line for each of them above before submission. -->
+- **Elias:** I used AI to help me understand the project idea, its requirements and my assigned
+  responsibilities. I also used it for basic guidance on submitting my work through GitHub and
+  for help writing and understanding parts of the `Main` class that I found difficult.
+- **Yazan:** I used Claude (Anthropic) to write and test my `eops.discount` and `eops.payment`
+  classes and my design report section 4.
