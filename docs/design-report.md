@@ -21,10 +21,6 @@ why ProductCatalog uses a Map and CategoryRegistry uses a Set. -->
 
 ## 3. Orders (eops.order)
 
-<!-- TODO(Khalid): about half a page. Order, OrderItem, OrderStatus, OrderRepository.
-How items are added (same product adds quantity), why the unit price is saved in OrderItem,
-how subtotal and final amount are worked out, the allowed status changes. -->
-
 The `eops.order` package consists of `Order`, `OrderItem`, `OrderStatus`, and `OrderRepository`. Together, they handle the creation and management of orders throughout the system.
 
 When a product is added using `addItem()`, we first check whether it already exists in the order. If it does, we increase its quantity instead of creating another item. Each `OrderItem` stores the original unit price so that any later price changes in the product catalog do not affect existing orders. We can also change quantities using `updateQuantity()` or remove products using `removeItem()`.

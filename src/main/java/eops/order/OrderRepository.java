@@ -21,10 +21,6 @@ public class OrderRepository {
    * @throws IllegalArgumentException if order is null or an order with the same id exists
    */
   public void addOrder(Order order) {
-    // TODO(Khalid): throw IllegalArgumentException if order is null or its id is
-    // already in
-    // the map (message "Duplicate order id: " + order.getId()). Otherwise put it in
-    // the map.
     if (order == null) {
       throw new IllegalArgumentException("Order can't be NULL!");
     }
@@ -44,8 +40,6 @@ public class OrderRepository {
    * @throws IllegalArgumentException if no order has that id
    */
   public Order getOrder(String id) {
-    // TODO(Khalid): return orders.get(id), but if that is null throw
-    // new IllegalArgumentException("Unknown order id: " + id).
     Order order = orders.get(id);
 
     if (order == null) {
@@ -61,7 +55,6 @@ public class OrderRepository {
    * @return a read-only list of orders; empty if there are none
    */
   public List<Order> getAllOrders() {
-    // TODO(Khalid): return List.copyOf(orders.values()). Never return null.
     return List.copyOf(orders.values());
   }
 }

@@ -33,7 +33,6 @@ public class Order {
    * @throws IllegalArgumentException if id is null or blank
    */
   public Order(String id) {
-    // TODO(Khalid): throw IllegalArgumentException if id is null or blank.
     if (id == null || id.isBlank()) {
       throw new IllegalArgumentException("Order ID cant be blank!");
     }
@@ -55,15 +54,7 @@ public class Order {
    * @throws IllegalStateException if the order is no longer CREATED
    */
   public void addItem(Product product, int quantity) {
-    // TODO(Khalid): throw IllegalStateException if status is not CREATED.
-    // Tip: write a small private method requireCreated() that does this check, and
-    // call it
-    // at the start of every method that changes items or the discount. The README's
-    // "Java cheat sheet" shows it.
     requiredCreated();
-    // TODO(Khalid): then (status first, inputs second) throw
-    // IllegalArgumentException if
-    // product is null or quantity <= 0.
     if (product == null) {
       throw new IllegalArgumentException("Product can't be NULL!");
     }
@@ -71,11 +62,6 @@ public class Order {
     if (quantity <= 0) {
       throw new IllegalArgumentException("Invaid quantity for product " + product.getId() + "!");
     }
-    // TODO(Khalid): if an item with product.getId() is already in items, add
-    // quantity to it
-    // (item.setQuantity(item.getQuantity() + quantity)); it keeps its first unit
-    // price.
-    // Otherwise add new OrderItem(product.getId(), quantity, product.getPrice()).
     for (OrderItem item : items) {
       if (item.getProductId().equals(product.getId())) {
         item.setQuantity(item.getQuantity() + quantity);
@@ -94,9 +80,6 @@ public class Order {
    * @throws IllegalStateException if the order is no longer CREATED
    */
   public void updateQuantity(String productId, int quantity) {
-    // TODO(Khalid): requireCreated(), find the item with this productId (throw
-    // IllegalArgumentException if there is none), then call setQuantity(quantity)
-    // on it.
     for (OrderItem item : items) {
       if (item.getProductId().equals(productId)) {
         item.setQuantity(quantity);
@@ -115,7 +98,6 @@ public class Order {
    * @throws IllegalStateException if the order is no longer CREATED
    */
   public void removeItem(String productId) {
-    // TODO(Khalid): requireCreated(), then remove the item with this productId.
     for (int i = 0; i < items.size(); i++) {
       if (items.get(i).getProductId().equals(productId)) {
         items.remove(i);
@@ -132,7 +114,6 @@ public class Order {
    * @return a read-only list of items; empty if there are none
    */
   public List<OrderItem> getItems() {
-    // TODO(Khalid): return List.copyOf(items). Never return the field itself.
     return List.copyOf(items);
   }
 
@@ -142,8 +123,6 @@ public class Order {
    * @return the subtotal, rounded to 2 decimals; 0.00 for an empty order
    */
   public BigDecimal getSubtotal() {
-    // TODO(Khalid): start from BigDecimal.ZERO, add each item's getTotal(),
-
     BigDecimal subTotal = BigDecimal.ZERO;
 
     for (OrderItem item : items) {
@@ -161,8 +140,6 @@ public class Order {
    * @throws IllegalStateException if the order is no longer CREATED
    */
   public void applyDiscount(DiscountStrategy discount) {
-    // TODO(Khalid): requireCreated(), then store the discount (null means no
-    // discount).
     requiredCreated();
 
     this.discount = discount;
@@ -174,9 +151,6 @@ public class Order {
    * @return the final amount, rounded to 2 decimals
    */
   public BigDecimal getFinalAmount() {
-    // TODO(Khalid): subtotal = getSubtotal(). If discount is null the final amount
-    // is the
-    // subtotal. Otherwise subtract discount.calculateDiscount(subtotal).
     BigDecimal subTotal = getSubtotal();
     if (discount == null) {
       return subTotal;
@@ -206,14 +180,9 @@ public class Order {
    * @throws IllegalStateException if the change is not allowed, for example PAID to CREATED
    */
   public void setStatus(OrderStatus status) {
-    // TODO(Khalid): throw IllegalArgumentException if status is null.
     if (status == null) {
       throw new IllegalArgumentException("Order status can't be NULL!");
     }
-    // TODO(Khalid): throw IllegalStateException if the current status is PAID or
-    // CANCELLED,
-    // or if the new status is CREATED. Otherwise store the new status.
-    // (So PAYMENT_FAILED -> PAYMENT_FAILED is allowed: a second failed try.)
     if (this.status == OrderStatus.PAID
         || this.status == OrderStatus.CANCELLED
         || status == OrderStatus.CREATED) {

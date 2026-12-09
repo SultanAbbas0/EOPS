@@ -26,8 +26,6 @@ public class OrderItem {
    *     null or negative
    */
   public OrderItem(String productId, int quantity, BigDecimal unitPrice) {
-    // TODO(Khalid): throw IllegalArgumentException if productId is null or blank,
-    // quantity is 0 or less, or unitPrice is null or negative.
     if (productId == null || productId.isBlank()) {
       throw new IllegalArgumentException("Order Item productId cant be blank!");
     }
@@ -67,8 +65,6 @@ public class OrderItem {
    * @throws IllegalArgumentException if quantity is 0 or less
    */
   public void setQuantity(int quantity) {
-    // TODO(Khalid): throw IllegalArgumentException if quantity is 0 or less,
-    // otherwise store it.
     if (quantity <= 0) {
       throw new IllegalArgumentException("Invalid quantity for product " + productId + "!");
     }
@@ -81,8 +77,6 @@ public class OrderItem {
    * @return the line total, rounded to 2 decimals
    */
   public BigDecimal getTotal() {
-    // TODO(Khalid): return unitPrice.multiply(BigDecimal.valueOf(quantity))
-    // rounded with setScale(2, RoundingMode.HALF_UP).
     return unitPrice.multiply(BigDecimal.valueOf(quantity)).setScale(2, RoundingMode.HALF_UP);
   }
 }
