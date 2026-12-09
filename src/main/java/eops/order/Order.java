@@ -197,6 +197,11 @@ public class Order {
     return createdAt;
   }
 
+  /**
+   * Checks that items and the discount may still be changed.
+   *
+   * @throws IllegalStateException if the order is no longer in the CREATED status
+   */
   private void requiredCreated() {
     if (status != OrderStatus.CREATED) {
       throw new IllegalStateException(

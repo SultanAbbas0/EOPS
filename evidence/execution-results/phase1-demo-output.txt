@@ -1,0 +1,28 @@
+EOPS Phase 1 demo
+Added product: Java Book
+Added product: Notebook
+Added product: Headphones
+
+Order O1:
+P1 x2 = 60.00
+P2 x1 = 40.00
+Subtotal: 100.00
+After percentage discount: 90.00
+After fixed discount: 85.00
+
+Status after failed payment: PAYMENT_FAILED
+Status after successful payment: PAID
+
+Payment results:
+Credit card | 85.00 | FAILED | Card declined
+Credit card | 85.00 | SUCCESS | Paid by credit card
+Bank transfer | 55.50 | SUCCESS | Paid by bank transfer
+
+Product lookup:
+Java Book 30.00
+
+Order lookup:
+O1 PAID
+
+Bad input example:
+Price must be zero or more
