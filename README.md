@@ -497,8 +497,11 @@ agreed by the team.
 How each of us used AI tools while writing our classes and documents:
 
 - **Sultan:** I used Claude (Anthropic) to guide me step by step through writing the
-  `eops.product` classes, to check my code, to format the code in Google Java Style, to check
-  the UML diagram against the code, and to get feedback on my design report section.
+  `eops.product` classes and to test them. As the person merging everyone's work, I also used it
+  to format the code in Google Java Style (including `Main.java`), to check the UML diagram
+  against the code and then fix its layout and export the picture again, to remove leftover
+  `TODO` comments from the `eops.order` classes, to save the demo output (D6) and run the final
+  Javadoc and style check (D7), and to get feedback on my design report section.
 - **Khalid:** I used ChatGPT to assist with debugging the Order package, providing an initial
   UML Class Diagram template, and improving code quality.
 
