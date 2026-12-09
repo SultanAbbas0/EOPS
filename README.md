@@ -507,5 +507,5 @@ How each of us used AI tools while writing our classes and documents:
 - **Elias:** I used AI to help me understand the project idea, its requirements and my assigned
   responsibilities. I also used it for basic guidance on submitting my work through GitHub and
   for help writing and understanding parts of the `Main` class that I found difficult.
-
-<!-- TODO(Elias): add Yazan's line above (how he used AI tools) before submission. -->
+- **Yazan:** I used Claude (Anthropic) to write and test my `eops.discount` and `eops.payment`
+  classes and my design report section 4.
