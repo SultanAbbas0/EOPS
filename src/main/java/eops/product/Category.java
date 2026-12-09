@@ -17,7 +17,10 @@ public class Category {
    * @throws IllegalArgumentException if id or name is null or blank
    */
   public Category(String id, String name) {
-    // TODO(Sultan): throw IllegalArgumentException if id or name is null or blank.
+    if (id == null || id.isBlank() || name == null || name.isBlank()) {
+      throw new IllegalArgumentException("Category id and name must not be blank");
+    }
+
     this.id = id;
     this.name = name;
   }

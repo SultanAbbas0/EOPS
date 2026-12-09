@@ -1,6 +1,7 @@
 package eops.product;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 /**
  * A product that the shop sells.
@@ -24,12 +25,20 @@ public class Product {
    *     negative
    */
   public Product(String id, String name, BigDecimal price, String categoryId) {
-    // TODO(Sultan): throw IllegalArgumentException if id, name or categoryId is null or blank,
-    //  or if price is null or negative.
-    // TODO(Sultan): store the price rounded: this.price = price.setScale(2, RoundingMode.HALF_UP).
+    if (id == null
+        || id.isBlank()
+        || name == null
+        || name.isBlank()
+        || categoryId == null
+        || categoryId.isBlank()) {
+      throw new IllegalArgumentException("Product id, name and categoryId must not be blank");
+    }
+    if (price == null || price.signum() < 0) {
+      throw new IllegalArgumentException("Price must be zero or more");
+    }
     this.id = id;
     this.name = name;
-    this.price = price;
+    this.price = price.setScale(2, RoundingMode.HALF_UP);
     this.categoryId = categoryId;
   }
 
@@ -60,7 +69,9 @@ public class Product {
    * @throws IllegalArgumentException if price is null or negative
    */
   public void setPrice(BigDecimal price) {
-    // TODO(Sultan): throw IllegalArgumentException if price is null or negative,
-    //  then store it rounded: this.price = price.setScale(2, RoundingMode.HALF_UP).
+    if (price == null || price.signum() < 0) {
+      throw new IllegalArgumentException("Price must be zero or more");
+    }
+    this.price = price.setScale(2, RoundingMode.HALF_UP);
   }
 }
