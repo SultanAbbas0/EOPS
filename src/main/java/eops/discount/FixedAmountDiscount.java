@@ -1,6 +1,7 @@
 package eops.discount;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 /**
  * Takes a fixed amount off the subtotal, but never more than the subtotal.
@@ -20,14 +21,20 @@ public class FixedAmountDiscount implements DiscountStrategy {
    * @throws IllegalArgumentException if amount is null or negative
    */
   public FixedAmountDiscount(BigDecimal amount) {
-    // TODO(Yazan): throw IllegalArgumentException if amount is null or negative.
+    if (amount == null || amount.compareTo(BigDecimal.ZERO) < 0) {
+      throw new IllegalArgumentException("Discount amount must not be null or negative");
+    }
     this.amount = amount;
   }
 
+  /**
+   * Returns the fixed amount, capped at the subtotal so the total never goes below 0.
+   *
+   * @param subtotal the order subtotal, zero or more
+   * @return the smaller of the fixed amount and the subtotal, rounded to 2 decimals
+   */
   @Override
   public BigDecimal calculateDiscount(BigDecimal subtotal) {
-    // TODO(Yazan): return the smaller of amount and subtotal (amount.min(subtotal)),
-    //  rounded with setScale(2, RoundingMode.HALF_UP).
-    throw new UnsupportedOperationException("TODO");
+    return amount.min(subtotal).setScale(2, RoundingMode.HALF_UP);
   }
 }

@@ -25,31 +25,53 @@ public class PaymentResult {
    *     blank
    */
   public PaymentResult(boolean success, BigDecimal amount, String method, String message) {
-    // TODO(Yazan): throw IllegalArgumentException if amount is null or negative
-    //  (amount.compareTo(BigDecimal.ZERO) < 0), or if method or message is null or blank.
-    //  0.00 is fine.
+    if (amount == null || amount.compareTo(BigDecimal.ZERO) < 0) {
+      throw new IllegalArgumentException("Payment result amount must not be null or negative");
+    }
+    if (method == null || method.isBlank()) {
+      throw new IllegalArgumentException("Payment result method must not be blank");
+    }
+    if (message == null || message.isBlank()) {
+      throw new IllegalArgumentException("Payment result message must not be blank");
+    }
     this.success = success;
     this.amount = amount;
     this.method = method;
     this.message = message;
   }
 
-  /** Returns true if the payment went through. */
+  /**
+   * Returns true if the payment went through.
+   *
+   * @return true for a successful payment, false for a declined or rejected one
+   */
   public boolean isSuccess() {
     return success;
   }
 
-  /** Returns the amount that was attempted. */
+  /**
+   * Returns the amount that was attempted.
+   *
+   * @return the amount, zero or more
+   */
   public BigDecimal getAmount() {
     return amount;
   }
 
-  /** Returns the name of the payment method used. */
+  /**
+   * Returns the name of the payment method used.
+   *
+   * @return the method name, such as "Credit card"
+   */
   public String getMethod() {
     return method;
   }
 
-  /** Returns a short explanation of the outcome. */
+  /**
+   * Returns a short explanation of the outcome.
+   *
+   * @return the message, such as "Card declined"
+   */
   public String getMessage() {
     return message;
   }

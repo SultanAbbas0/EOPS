@@ -27,10 +27,79 @@ how subtotal and final amount are worked out, the allowed status changes. -->
 
 ## 4. Discounts, payments and polymorphism (eops.discount, eops.payment)
 
-<!-- TODO(Yazan): about 1 page. DiscountStrategy and PaymentMethod interfaces,
-how Order and PaymentProcessor only use the interface (no instanceof),
-why a failed payment returns success = false instead of throwing,
-and how a DigitalWalletPayment could be added in Phase 2 without changing PaymentProcessor. -->
+The `eops.discount` and `eops.payment` packages are both built around one small interface each.
+The rest of the system only ever talks to those interfaces, never to the classes behind them.
+
+**The two interfaces.** `DiscountStrategy` has a single method,
+`BigDecimal calculateDiscount(BigDecimal subtotal)`, which says how much to take off a subtotal.
+It has two implementations. `PercentageDiscount` takes a percentage between 0 and 100 (for
+example 10% of 100.00 is 10.00), and `FixedAmountDiscount` takes a fixed amount but never more
+than the subtotal (150.00 off a 100.00 order is only 100.00 off). `PaymentMethod` has two methods,
+`PaymentResult pay(BigDecimal amount)` and `String getMethodName()`. It also has two
+implementations: `CreditCardPayment` and `BankTransferPayment`. Each payment returns a
+`PaymentResult`, an object that cannot change after it is created and that holds whether the
+payment went through, the amount, the method name and a short message.
+
+**Polymorphism: one call, different behaviour.** `Order` stores its discount as a
+`DiscountStrategy` field. In `getFinalAmount()` it calls `discount.calculateDiscount(subtotal)`
+without knowing whether the object is a percentage or a fixed amount, and Java runs the right
+version at run time. In the same way, `PaymentProcessor.process(order, method)` takes a
+`PaymentMethod` and calls `method.pay(order.getFinalAmount())`. It never uses `instanceof` and
+never checks which class it was given: it only reads `result.isSuccess()` and sets the order to
+`PAID` or `PAYMENT_FAILED`. Because `DiscountStrategy` has only one method, a discount can even be
+written on the spot as a lambda, for example `subtotal -> new BigDecimal("10.00")`, which is
+useful for testing `Order` on its own.
+
+Each class still checks its own input when it is created. `PercentageDiscount` rejects a percent
+that is null, below 0 or above 100, `FixedAmountDiscount` rejects a null or negative amount, and
+the two payment classes reject a blank card or account number. All of these throw
+`IllegalArgumentException`, so a bad object can never be built. `PaymentProcessor` throws
+`IllegalStateException` if the order is already `PAID` or `CANCELLED`, and it does this check
+before calling `pay()`, so an order can never be paid twice. All amounts are `BigDecimal`, rounded
+with `setScale(2, RoundingMode.HALF_UP)`.
+
+**Why a failed payment does not throw.** A declined card or a rejected transfer is a normal,
+expected result of trying to pay. It is not a programming mistake. So `pay()` returns a
+`PaymentResult` with `success = false` and a message such as `"Card declined"` or
+`"Transfer rejected"` (in our simulation, any number whose last 4 digits are `0000` fails). This
+lets `PaymentProcessor` treat success and failure the same way: it sets the status from the result
+and hands the result back, and `Main` prints it. The customer can then try again, because
+`PAYMENT_FAILED` can still move to `PAID`. Exceptions are kept for real errors: bad input
+(`IllegalArgumentException`) and an action that is not allowed in the order's current state
+(`IllegalStateException`).
+
+**Adding a digital wallet in Phase 2.** Because `PaymentProcessor` depends only on the
+`PaymentMethod` interface, a new way to pay is one new class and nothing else changes:
+
+```java
+public class DigitalWalletPayment implements PaymentMethod {
+  private final String walletId;
+
+  public DigitalWalletPayment(String walletId) {
+    if (walletId == null || walletId.isBlank()) {
+      throw new IllegalArgumentException("Wallet id must not be blank");
+    }
+    this.walletId = walletId;
+  }
+
+  @Override
+  public PaymentResult pay(BigDecimal amount) {
+    // e.g. check the wallet balance; return success = false if it is too low
+    return new PaymentResult(true, amount, getMethodName(), "Paid by digital wallet");
+  }
+
+  @Override
+  public String getMethodName() {
+    return "Digital wallet";
+  }
+}
+```
+
+`Main` would then call `processor.process(order, new DigitalWalletPayment("W1"))`.
+`PaymentProcessor`, `Order` and the other payment classes stay exactly as they are. The system is
+open for new payment methods but closed for changes to the code that already works (the
+Open/Closed Principle). The same holds for discounts: a new rule such as "buy 2, get 1 free" would
+be one more class that implements `DiscountStrategy`, and `Order` would not change.
 
 ## 5. Encapsulation and validation
 
