@@ -5,6 +5,8 @@ categories, builds customer orders, applies discounts and simulates payments.
 
 Team: **Sultan, Khalid, Yazan, Elias**
 
+Repository: <https://github.com/SultanAbbas0/EOPS>
+
 **New here?** Read this file from top to bottom once. If it's a lot, you can give it to an AI
 assistant to explain and walk you through the set-up: see
 [Getting help from an AI](#getting-help-from-an-ai).
