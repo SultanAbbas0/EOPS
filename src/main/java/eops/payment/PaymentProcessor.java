@@ -1,6 +1,7 @@
 package eops.payment;
 
 import eops.order.Order;
+import eops.order.OrderStatus;
 
 /**
  * Pays for an order with any payment method.
@@ -12,6 +13,9 @@ import eops.order.Order;
  */
 public class PaymentProcessor {
 
+  /** Creates a payment processor. It keeps no state, so one processor can pay many orders. */
+  public PaymentProcessor() {}
+
   /**
    * Tries to pay for an order and updates its status.
    *
@@ -22,13 +26,18 @@ public class PaymentProcessor {
    * @throws IllegalStateException if the order is already PAID or CANCELLED
    */
   public PaymentResult process(Order order, PaymentMethod method) {
-    // TODO(Yazan): throw IllegalArgumentException if order or method is null.
-    // TODO(Yazan): throw IllegalStateException if order.getStatus() is PAID or CANCELLED.
-    //  Do this before calling pay(), so nothing is paid twice.
-    // TODO(Yazan): result = method.pay(order.getFinalAmount()), also when it is 0.00.
-    //  If result.isSuccess() set the order to OrderStatus.PAID, otherwise PAYMENT_FAILED.
-    //  Return the result. Do not use instanceof.
-    //  Add "import eops.order.OrderStatus;" at the top when you use OrderStatus.
-    throw new UnsupportedOperationException("TODO");
+    if (order == null) {
+      throw new IllegalArgumentException("Order must not be null");
+    }
+    if (method == null) {
+      throw new IllegalArgumentException("Payment method must not be null");
+    }
+    OrderStatus status = order.getStatus();
+    if (status == OrderStatus.PAID || status == OrderStatus.CANCELLED) {
+      throw new IllegalStateException("Order " + order.getId() + " is already " + status);
+    }
+    PaymentResult result = method.pay(order.getFinalAmount());
+    order.setStatus(result.isSuccess() ? OrderStatus.PAID : OrderStatus.PAYMENT_FAILED);
+    return result;
   }
 }

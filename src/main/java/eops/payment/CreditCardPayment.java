@@ -19,22 +19,32 @@ public class CreditCardPayment implements PaymentMethod {
    * @throws IllegalArgumentException if cardNumber is null or blank
    */
   public CreditCardPayment(String cardNumber) {
-    // TODO(Yazan): throw IllegalArgumentException if cardNumber is null or blank.
-    //  Any other text is accepted: no length or digit check.
-    //  This is bad input, checked once here. It is NOT a declined payment: a declined
-    //  payment happens later in pay() and never throws.
+    if (cardNumber == null || cardNumber.isBlank()) {
+      throw new IllegalArgumentException("Card number must not be blank");
+    }
     this.cardNumber = cardNumber;
   }
 
+  /**
+   * Tries to pay by card. A card whose last 4 digits are 0000 is declined; any other card is
+   * accepted. A declined card returns a failed result and never throws.
+   *
+   * @param amount the amount to pay, zero or more
+   * @return a successful result, or a failed one with the message "Card declined"
+   */
   @Override
   public PaymentResult pay(BigDecimal amount) {
-    // TODO(Yazan): if cardNumber.endsWith("0000") (its last 4 digits), return
-    //  new PaymentResult(false, amount, getMethodName(), "Card declined").
-    //  Otherwise return a successful result with a message like "Paid by credit card".
-    //  Never throw for a declined card.
-    throw new UnsupportedOperationException("TODO");
+    if (cardNumber.endsWith("0000")) {
+      return new PaymentResult(false, amount, getMethodName(), "Card declined");
+    }
+    return new PaymentResult(true, amount, getMethodName(), "Paid by credit card");
   }
 
+  /**
+   * Returns the name of this payment method.
+   *
+   * @return "Credit card"
+   */
   @Override
   public String getMethodName() {
     return "Credit card";
