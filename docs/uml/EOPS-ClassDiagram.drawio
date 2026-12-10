@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="EOPS UML" id="0">
-    <mxGraphModel dx="1522" dy="1165" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2470" pageHeight="1730" background="light-dark(#FFFFFF,#121212)" math="0" shadow="0">
+    <mxGraphModel dx="1522" dy="1165" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2470" pageHeight="1477" background="light-dark(#FFFFFF,#121212)" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -40,9 +40,6 @@
         <mxCell id="PercentageDiscount" parent="1" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fontSize=15;strokeColor=#52647A;fillColor=#ffffff;" value="&lt;div style=&quot;background-color:#FCEBCF;padding:8px;font-size:19px&quot;&gt;&lt;b&gt;PercentageDiscount&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:7px&quot;&gt;- ONE_HUNDRED: BigDecimal {static, readOnly}&lt;br&gt;- percent: BigDecimal {readOnly}&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;padding:7px&quot;&gt;+ PercentageDiscount(percent: BigDecimal)&lt;br&gt;+ calculateDiscount(subtotal: BigDecimal): BigDecimal&lt;/div&gt;" vertex="1">
           <mxGeometry height="168" width="540" x="1250" y="349" as="geometry" />
         </mxCell>
-        <mxCell id="Main" parent="1" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fontSize=15;strokeColor=#52647A;fillColor=#ffffff;" value="&lt;div style=&quot;background-color:#E8EDF2;padding:8px;font-size:19px&quot;&gt;&lt;b&gt;Main&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:7px&quot;&gt;&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;padding:7px&quot;&gt;+ Main()&lt;br&gt;+ main(args: String[]): void {static}&lt;br&gt;- printResult(result: PaymentResult): void {static}&lt;/div&gt;" vertex="1">
-          <mxGeometry height="150" width="540" x="1250" y="1445" as="geometry" />
-        </mxCell>
         <mxCell id="PaymentMethod" parent="1" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fontSize=15;strokeColor=#52647A;fillColor=#ffffff;" value="&lt;div style=&quot;background-color:#E9E2FA;padding:8px;font-size:19px&quot;&gt;&lt;b&gt;«interface» PaymentMethod&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:7px&quot;&gt;&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;padding:7px&quot;&gt;+ pay(amount: BigDecimal): PaymentResult&lt;br&gt;+ getMethodName(): String&lt;/div&gt;" vertex="1">
           <mxGeometry height="132" width="540" x="1850" y="367" as="geometry" />
         </mxCell>
@@ -69,9 +66,6 @@
         </mxCell>
         <mxCell id="Category" parent="1" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fontSize=15;strokeColor=#52647A;fillColor=#ffffff;" value="&lt;div style=&quot;background-color:#DCECFB;padding:8px;font-size:19px&quot;&gt;&lt;b&gt;Category&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:7px&quot;&gt;- id: String {readOnly}&lt;br&gt;- name: String {readOnly}&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;padding:7px&quot;&gt;+ Category(id: String, name: String)&lt;br&gt;+ getId(): String&lt;br&gt;+ getName(): String&lt;/div&gt;" vertex="1">
           <mxGeometry height="186" width="540" x="50" y="406" as="geometry" />
-        </mxCell>
-        <mxCell id="pkgapp" parent="1" vertex="1" style="text;fontSize=23;fontStyle=1;align=left;" value="app">
-          <mxGeometry x="1250" y="1395" width="540" height="40" as="geometry" />
         </mxCell>
         <mxCell id="edge0" parent="1" source="CategoryRegistry" target="Category" edge="1" style="html=1;strokeColor=#52647A;strokeWidth=2;rounded=0;edgeStyle=orthogonalEdgeStyle;dashed=1;endArrow=open;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="">
           <mxGeometry relative="1" as="geometry" x="0.7" />
@@ -154,45 +148,8 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="edge14" parent="1" source="Main" target="PaymentResult" edge="1" style="html=1;strokeColor=#52647A;strokeWidth=2;rounded=0;edgeStyle=orthogonalEdgeStyle;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" value="">
-          <mxGeometry relative="1" as="geometry" x="0.7">
-            <Array as="points">
-              <mxPoint x="2120.0" y="1550.0" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="edge15" parent="1" source="Main" target="ProductCatalog" edge="1" style="html=1;strokeColor=#52647A;strokeWidth=2;rounded=0;edgeStyle=orthogonalEdgeStyle;dashed=1;endArrow=open;endFill=0;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" value="">
-          <mxGeometry relative="1" as="geometry" x="0.7">
-            <Array as="points">
-              <mxPoint x="320.0" y="1550.0" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="edge16" parent="1" source="Main" target="OrderRepository" edge="1" style="html=1;strokeColor=#52647A;strokeWidth=2;rounded=0;edgeStyle=orthogonalEdgeStyle;dashed=1;endArrow=open;endFill=0;exitX=0;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="">
-          <mxGeometry relative="1" as="geometry" x="0.7">
-            <Array as="points">
-              <mxPoint x="612" y="1490.0" />
-              <mxPoint x="612" y="258.0" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="edge17" parent="1" source="Main" target="Order" edge="1" style="html=1;strokeColor=#52647A;strokeWidth=2;rounded=0;edgeStyle=orthogonalEdgeStyle;dashed=1;endArrow=open;endFill=0;exitX=0.3;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.8333;entryDx=0;entryDy=0;" value="">
-          <mxGeometry relative="1" as="geometry" x="0.7">
-            <Array as="points">
-              <mxPoint x="1412" y="756" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="edge18" parent="1" source="Main" target="PaymentProcessor" edge="1" style="html=1;strokeColor=#52647A;strokeWidth=2;rounded=0;edgeStyle=orthogonalEdgeStyle;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="">
-          <mxGeometry relative="1" as="geometry" x="0.7">
-            <Array as="points">
-              <mxPoint x="1830" y="1490.0" />
-              <mxPoint x="1830" y="231.0" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
         <mxCell id="legend" parent="1" style="text;align=left;fontSize=16;" value="Notation: + public   − private   ◇ aggregation   ◆ composition   dashed arrow: dependency / interface realization (hollow triangle)" vertex="1">
-          <mxGeometry height="45" width="2300" x="50" y="1660" as="geometry" />
+          <mxGeometry height="45" width="2300" x="50" y="1407" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
