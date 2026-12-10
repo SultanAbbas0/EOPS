@@ -1,6 +1,13 @@
 # EOPS Phase 1 – Design Report (D3)
 
-Team: Sultan, Khalid, Yazan, Elias.
+**Team**
+
+| Name | Student ID |
+| --- | --- |
+| Sultan Abbas | 20250144 |
+| Yazan Zarka | 20240989 |
+| Elias Jamal Allatayfeh | 20240663 |
+| Khalid Mohammed Al-Omari | 20240490 |
 
 Repository (source code, UML diagram, demo output): <https://github.com/SultanAbbas0/EOPS>
 
