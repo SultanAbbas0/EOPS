@@ -3,7 +3,14 @@
 PSUT Software Construction, Fall 2026/27. A Java console program that manages products and
 categories, builds customer orders, applies discounts and simulates payments.
 
-Team: **Sultan, Khalid, Yazan, Elias**
+**Team**
+
+| Name | Student ID |
+| --- | --- |
+| Sultan Abbas | 20250144 |
+| Yazan Zarka | 20240989 |
+| Elias Jamal Allatayfeh | 20240663 |
+| Khalid Mohammed Al-Omari | 20240490 |
 
 Repository: <https://github.com/SultanAbbas0/EOPS>
 
@@ -46,7 +53,7 @@ part is a **lambda**: a short way to write a `DiscountStrategy` on the spot. It 
 | Who | Checklist (GitHub issue) | Buddy who reads your pull request | Documents |
 | --- | --- | --- | --- |
 | **Sultan** | #1 | Khalid | D3 section 2 (and paste the collections table into section 6); D4 collections table with its 2 short answers |
-| **Khalid** | #2 | Sultan | D2 UML diagram of all 17 classes; D3 section 3; his 2 rows in the D4 table |
+| **Khalid** | #2 | Sultan | D2 UML diagram of the 16 classes in the four model packages; D3 section 3; his 2 rows in the D4 table |
 | **Yazan** | #3 | Elias | D3 section 4 (about 1 page: the two interfaces, polymorphism, how a digital wallet fits in Phase 2) |
 | **Elias** | #4 | Yazan | D3 sections 1, 5 and 7, then the whole report as a PDF; D5 AI note; D6 demo output; D7 final Javadoc check |
 
@@ -483,7 +490,7 @@ EOPS/
 | No. | What | Where | Owner |
 | --- | --- | --- | --- |
 | D1 | Java code that compiles and runs | `src/main/java` | Everyone |
-| D2 | UML class diagram of all 17 classes (the whole team's, Khalid draws it) | `docs/uml/` | Khalid |
+| D2 | UML class diagram of the 16 classes in `product`, `order`, `discount` and `payment` (the whole team's, Khalid draws it) | `docs/uml/` | Khalid |
 | D3 | Design report, 3–5 pages: write it in `docs/design-report.md`, hand in the PDF | `docs/design-report.pdf` | Everyone, put together by Elias |
 | D4 | Collection usage table, plus 2 short answers | `docs/collections-table.md` | Sultan (Khalid fills his 2 rows) |
 | D5 | This README, with the AI use note | `README.md` | Elias |

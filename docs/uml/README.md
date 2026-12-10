@@ -2,7 +2,8 @@
 
 Owner: Khalid.
 
-The class diagram of all 17 classes and interfaces (the whole team's), drawn in draw.io
+The class diagram of the 16 classes and interfaces in the `product`, `order`, `discount` and
+`payment` packages (the whole team's), drawn in draw.io
 (https://app.diagrams.net). It shows every field and method, the "implements" arrows for
 `DiscountStrategy` and `PaymentMethod`, and which class holds which (`ProductCatalog` holds
 `Product`s, `Order` holds `OrderItem`s, `OrderRepository` holds `Order`s).
